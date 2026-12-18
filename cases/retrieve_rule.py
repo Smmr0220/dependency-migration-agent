@@ -9,7 +9,7 @@ from pathlib import Path
 
 from verify import CASES, REGISTRY
 
-from corecoder.migration.docs import GUIDE_SHA256, GUIDE_URL, index_guide, search_sections
+from depagent.migration.docs import GUIDE_SHA256, GUIDE_URL, index_guide, search_sections
 
 CASE = "geojson-pydantic"
 TRACE = CASES / "retrieval/import-error.jsonl"

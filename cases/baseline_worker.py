@@ -1,4 +1,4 @@
-"""Run one generic CoreCoder session inside the supervisor's task checkout."""
+"""Run one generic DepAgent session inside the supervisor's task checkout."""
 
 import json
 import sys
@@ -10,9 +10,9 @@ from pathlib import Path
 from public_checks import PUBLIC_CASE, RunPublicChecks
 from verify import REGISTRY
 
-from corecoder.agent import Agent
-from corecoder.llm import LLM
-from corecoder.tools.scoped_source import CheckoutSources, SourceEditTool, SourceGrepTool, SourceReadTool
+from depagent.agent import Agent
+from depagent.llm import LLM
+from depagent.tools.scoped_source import CheckoutSources, SourceEditTool, SourceGrepTool, SourceReadTool
 
 MODEL = "qwen38-flash-next"
 ENDPOINT = "http://127.0.0.1:8000/v1"

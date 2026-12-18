@@ -15,14 +15,13 @@ from unittest.mock import patch
 
 from adapter import BUDGET, GUIDE, make_task, official_checks
 from suite import official_test
-from prepare import BASE, HERE, ROOT, git, rows, save
+from prepare import BASE, EVIDENCE, HERE, ROOT, git, rows, save
 
 import evaluate
-from corecoder.migration.repository import apply_candidate
+from depagent.migration.repository import apply_candidate
 
-EVIDENCE = HERE / "evidence"
 GROUPS = ("generic", "migration")
-REGISTER = HERE / "protocol-v3.json"
+REGISTER = BASE / "protocol.json"
 
 
 def digest(path):
@@ -32,7 +31,7 @@ def digest(path):
 def seal(items):
     if REGISTER.exists():
         raise FileExistsError(REGISTER)
-    files = [*sorted((ROOT / "corecoder").rglob("*.py")), *(HERE / name for name in ("evaluate_verified.py", "worker.py", "adapter.py", "prepare.py", "suite.py", "packages.py", "calibrate_environment.py")),
+    files = [*sorted((ROOT / "depagent").rglob("*.py")), *(HERE / name for name in ("evaluate_verified.py", "worker.py", "adapter.py", "prepare.py", "suite.py", "packages.py", "calibrate_environment.py")),
              HERE / "manifest.json", ROOT / "cases/phase8/worker.py", ROOT / "cases/phase8/evaluate.py",
              ROOT / "cases/run_baseline.py", GUIDE]
     trees = {}
@@ -40,8 +39,8 @@ def seal(items):
         repo = BASE / "original" / row["slug"]
         trees[row["id"]] = git(repo, "rev-parse", "tm-harness^{tree}").stdout.strip()
     save(REGISTER, dict(registered_at_utc=datetime.now(timezone.utc).isoformat(), trees=trees,
-                        earlier_protocol_sha256=digest(HERE / "protocol-v2.json"),
-                        amendment="Before any official-suite model attempts, tm-023 original and tm-056 reference reached the provisional 240s test timeout. Use the published 600s per test execution for both arms, original, reference and grading; timed-out test children are stopped together.",
+                        earlier_protocol_sha256=digest(HERE / "protocol-v3.json"),
+                        amendment="Local reproduction with the installed DepAgent source tree and separate output directory.",
                         sources={str(p.relative_to(ROOT)): digest(p) for p in files}, model=evaluate.LOCAL,
                         budget=BUDGET, groups=list(GROUPS), score="one attempt per agent; full target test script passes twice with a nonempty production-only patch; coverage is cross-checked against the upstream reference in the same target environment"))
     REGISTER.with_suffix(".sha256").write_text(digest(REGISTER) + "  " + REGISTER.name + "\n")

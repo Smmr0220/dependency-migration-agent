@@ -11,13 +11,13 @@ from pathlib import Path
 
 import pytest
 
-from corecoder import mcp
-from corecoder.agent import Agent
-from corecoder.demo import ScriptedLLM
-from corecoder.hooks import Hooks
-from corecoder.llm import LLMResponse, ToolCall
-from corecoder.mcp import MCPError, load_mcp_tools
-from corecoder.permissions import Permission
+from depagent import mcp
+from depagent.agent import Agent
+from depagent.demo import ScriptedLLM
+from depagent.hooks import Hooks
+from depagent.llm import LLMResponse, ToolCall
+from depagent.mcp import MCPError, load_mcp_tools
+from depagent.permissions import Permission
 from tests.conftest import repl_with
 
 FAKE_SERVER = """

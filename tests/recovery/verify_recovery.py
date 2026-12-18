@@ -40,7 +40,7 @@ def repo_args():
 def run_case(root, mode, boundary):
     directory = root / boundary
     name = "qwen38-flash-next" if mode == "live" else "archived-decisions"
-    env = os.environ | {"CORECODER_MAX_CONTEXT": "16384", "CORECODER_MAX_TOKENS": "3072", "CORECODER_TEMPERATURE": "0",
+    env = os.environ | {"DEPAGENT_MAX_CONTEXT": "16384", "DEPAGENT_MAX_TOKENS": "3072", "DEPAGENT_TEMPERATURE": "0",
                         "NO_PROXY": "localhost,127.0.0.1", "no_proxy": "localhost,127.0.0.1",
                         "RECOVERY_DECISIONS": mode, "RECOVERY_BOUNDARY": "", "RECOVERY_SIGNAL": "KILL"}
     prefix = [sys.executable, str(HERE / "fault_worker.py")]
@@ -71,7 +71,7 @@ def run_case(root, mode, boundary):
         assert again.returncode == 0 and rows(observer) == before_repeat
     summary = read(directory / "summary.json")
     patch = (directory / "candidate.patch").read_bytes()
-    external = subprocess.run([sys.executable, "-m", "corecoder", "check-repo", "--patch", str(directory / "candidate.patch"),
+    external = subprocess.run([sys.executable, "-m", "depagent", "check-repo", "--patch", str(directory / "candidate.patch"),
                                *repo_args()], capture_output=True, text=True, check=True)
     verified = json.loads(external.stdout)
     save(root / (boundary + ".independent.json"), verified)

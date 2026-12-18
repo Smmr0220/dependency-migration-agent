@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from corecoder.migration import docs
+from depagent.migration import docs
 
 
 @pytest.fixture
@@ -128,10 +128,10 @@ def test_eval_passes_only_registered_terms_and_version_and_keeps_empty_results(m
 
 
 def test_model_can_search_only_the_bound_version_and_parallel_calls_are_independent():
-    from corecoder.agent import Agent
-    from corecoder.llm import ToolCall
-    from corecoder.permissions import Permission
-    from corecoder.tools.search_migration_docs import SearchMigrationDocs
+    from depagent.agent import Agent
+    from depagent.llm import ToolCall
+    from depagent.permissions import Permission
+    from depagent.tools.search_migration_docs import SearchMigrationDocs
 
     tool = SearchMigrationDocs("2.0.2")
     agent = Agent(None, tools=[tool], permission=Permission())

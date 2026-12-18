@@ -8,9 +8,9 @@ from pathlib import Path
 
 from replay import FIXTURES, ROOT, load_runs, sample_contents
 
-from corecoder.llm import LLMResponse, ToolCall
-from corecoder.migration.repository import RepositoryTask
-from corecoder.migration.runner import run_migration
+from depagent.llm import LLMResponse, ToolCall
+from depagent.migration.repository import RepositoryTask
+from depagent.migration.runner import run_migration
 
 
 class ScriptedReader:
@@ -41,7 +41,7 @@ def verify(output):
     baseline = next(event["report"] for event in runs[spec["run"]].values() if event["event"] == "baseline")
     cache = ROOT / ".tmp/geojson-pydantic"
     client = ScriptedReader()
-    with tempfile.TemporaryDirectory(prefix="corecoder-5-2-input-") as work:
+    with tempfile.TemporaryDirectory(prefix="depagent-5-2-input-") as work:
         old, target = Path(work) / "v1.log", Path(work) / "v2.log"
         old.write_bytes(baseline["output"].encode())
         target.write_bytes(long_log)

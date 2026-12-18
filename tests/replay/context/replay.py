@@ -6,8 +6,8 @@ import sys
 from hashlib import sha256
 from pathlib import Path
 
-from corecoder.migration.context import numbered_rows
-from corecoder.tools.apply_source_edits import source_ranges
+from depagent.migration.context import numbered_rows
+from depagent.tools.apply_source_edits import source_ranges
 
 ROOT = Path(__file__).resolve().parents[3]
 FIXTURES = ROOT / "tests/fixtures/geojson/context"

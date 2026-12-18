@@ -10,14 +10,14 @@ from pathlib import Path
 
 import pytest
 
-from corecoder.llm import LLMResponse, ToolCall
-from corecoder.migration.checks import check_identity
-from corecoder.migration.cli import add_check_repo_parser, read_submission
-from corecoder.migration.repository import RepositoryTask
-from corecoder.migration.runner import run_migration
-from corecoder.migration.submission import TaskSubmission
-from corecoder.tools.run_public_checks import RepositoryChecks
-from corecoder.tools.search_migration_docs import SearchMigrationDocs
+from depagent.llm import LLMResponse, ToolCall
+from depagent.migration.checks import check_identity
+from depagent.migration.cli import add_check_repo_parser, read_submission
+from depagent.migration.repository import RepositoryTask
+from depagent.migration.runner import run_migration
+from depagent.migration.submission import TaskSubmission
+from depagent.tools.run_public_checks import RepositoryChecks
+from depagent.tools.search_migration_docs import SearchMigrationDocs
 from tests.test_repo_checks import git
 
 
@@ -118,8 +118,8 @@ def test_http_retry_and_worker_keep_the_submitted_dependencies(two_upgrades, tmp
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
 
-    from corecoder.migration.service.api import create_app
-    from corecoder.migration.service.registry import TaskRegistry
+    from depagent.migration.service.api import create_app
+    from depagent.migration.service.registry import TaskRegistry
 
     directory = tmp_path / "queue"
     request = two_upgrades.model_dump(mode="json")

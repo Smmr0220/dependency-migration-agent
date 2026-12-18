@@ -15,13 +15,12 @@ from tempfile import TemporaryDirectory
 from packaging.utils import canonicalize_name
 
 from packages import BUILD_TOOLS, STORE, WHEELS, requirements
-from prepare import BASE, HERE, git, rows, save
+from prepare import BASE, EVIDENCE, git, rows, save
 from socket_test import CASES as LOOPBACK_CASES, IMAGE as LOOPBACK_IMAGE, install as install_loopback_test
 from suite import PACKAGE_ENV, official_test
 
 UV = shutil.which("uv")
 PYTHON = BASE / "interpreters/cpython-3.12.11-linux-x86_64-gnu/bin/python3.12"
-EVIDENCE = HERE / "evidence"
 CACHE = BASE / "offline-build-cache"
 
 

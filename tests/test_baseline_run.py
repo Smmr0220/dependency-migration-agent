@@ -21,7 +21,7 @@ def runner(monkeypatch):
 def test_summary_and_agent_share_one_submission_limit(runner, tmp_path, monkeypatch):
     from baseline_worker import CallLimit, Journal, MeasuredLLM
 
-    from corecoder.context import ContextManager
+    from depagent.context import ContextManager
 
     path = tmp_path / "trace.jsonl"
     recorder = Journal(path, time.monotonic())

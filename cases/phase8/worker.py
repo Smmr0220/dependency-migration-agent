@@ -7,15 +7,15 @@ from pathlib import Path
 from typing import ClassVar
 from unittest.mock import patch
 
-from corecoder.agent import Agent
-from corecoder.llm import LLM
-from corecoder.migration import execution
-from corecoder.migration.docs import GUIDE_PATH
-from corecoder.migration.repository import RepositoryTask
-from corecoder.migration.runner import run_migration
-from corecoder.tools.base import Tool
-from corecoder.tools.run_public_checks import RepositoryChecks
-from corecoder.tools.scoped_source import SourceEditTool, SourceGrepTool, SourceReadTool
+from depagent.agent import Agent
+from depagent.llm import LLM
+from depagent.migration import execution
+from depagent.migration.docs import GUIDE_PATH
+from depagent.migration.repository import RepositoryTask
+from depagent.migration.runner import run_migration
+from depagent.tools.base import Tool
+from depagent.tools.run_public_checks import RepositoryChecks
+from depagent.tools.scoped_source import SourceEditTool, SourceGrepTool, SourceReadTool
 
 
 class Limit(Exception):

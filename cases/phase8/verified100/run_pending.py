@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-from prepare import HERE, ROOT
+from prepare import EVIDENCE, HERE, ROOT
 
 
 def main():
@@ -15,14 +15,13 @@ def main():
     parser.add_argument("--after-comparison", action="store_true", help="Wait until the 20 preceding attempts have handed in")
     parser.add_argument("--series", default="first")
     options = parser.parse_args()
-    evidence = HERE / "evidence"
     runner = [sys.executable, "-B", str(HERE / "evaluate_verified.py")]
     prior = ROOT / "cases/phase8/expansion/evidence/first"
     while options.after_comparison and len(list(prior.glob("tm-*/*/result.json"))) < 20:
         time.sleep(40)
     while True:
         subprocess.run([*runner, "report", "--series", options.series], cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
-        report = json.loads((evidence / ("report-" + options.series + ".json")).read_bytes())
+        report = json.loads((EVIDENCE / ("report-" + options.series + ".json")).read_bytes())
         if report["summary"]["paired_graded"] == 100:
             print("100 paired results recorded", flush=True)
             return

@@ -8,10 +8,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from prepare import BASE, DATA, HERE, git, rows, save
+from prepare import BASE, DATA, EVIDENCE, git, rows, save
 from suite import official_test
 
-EVIDENCE = HERE / "evidence"
 
 
 def control(job):

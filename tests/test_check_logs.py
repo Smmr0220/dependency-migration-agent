@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from corecoder.tools.read_check_log import CheckLogs
-from corecoder.tools.run_public_checks import _run_command
+from depagent.tools.read_check_log import CheckLogs
+from depagent.tools.run_public_checks import _run_command
 
 
 def save(logs, data, patch=b""):

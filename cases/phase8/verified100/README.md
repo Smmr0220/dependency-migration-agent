@@ -12,13 +12,23 @@ python cases/phase8/verified100/summarize.py
 
 结果来自本项目使用 TimeMachine-bench Verified 的本地实验。发布版提供两组逐题结果、环境核对记录和三对中断补跑的独立统计，不随代码分发外部仓库、模型原始会话、第三方补丁或全量测试日志。复算统计不需要下载数据。要对补丁重新判分，需要在本地重新生成实验产物。
 
+## 评测版本
+
+已发布的 200 次首次尝试对应[原始协议](protocol-v3.json)中登记的源码。要查看与该协议一致的代码，可以在完整 Git 克隆中执行下面的命令。进入新目录后，使用独立的 Python 环境和该版本附带的复现说明。
+
+```bash
+git worktree add --detach ../migration-eval-original 2bf6460cb0ee9e4f36c00e7b4d35a8c82a7f3cac
+```
+
+下面的步骤用于复跑当前版本。源码改名后，评测程序会把新的登记文件写到 `.tmp/phase8-expanded/verified/protocol.json`，把环境记录和成绩写到同目录下的 `evidence/`。仓库内的历史协议和成绩保持不变。
+
 ## 复现要求
 
 请在隔离的 Linux 环境运行。完整实验会下载第三方依赖、执行第三方测试，并调用本地模型。需要 Git、uv、curl、Docker、C/C++ 构建工具、Python 3.11+、`packaging` 和已安装的本项目。实验所用的模型别名为 `qwen38-flash-next`，需要兼容请求中的工具调用及推理预算。新运行的工具选择与最终结果可能变化。
 
 [准备程序](prepare.py)固定官方数据的指纹、仓库提交和测试准备步骤。[环境检查](environment.py)在本机验证目标环境下原代码失败、参考修复通过。历史环境的通过信息沿用基准作者的记录。[任务适配](adapter.py)将同一个公开任务交给两组，隐藏参考答案。[评分程序](evaluate_verified.py)用两个干净副本检查授权范围和完整测试。[复核程序](audit.py)读取本地实验产物并调用上游改动位置评分代码。
 
-请使用下面的新系列名称，避免覆盖随仓库发布的首次统计。`prepare_pending.py` 会等待依赖下载完毕，正式运行程序会等待所有题目完成环境校验。若进度停住，先核对缺失的包和未就绪的环境。
+每次新的实验使用不同的系列名称，同一实验中断后沿用原名称。`prepare_pending.py` 会等待依赖下载完毕，正式运行程序会等待所有题目完成环境校验。若进度停住，先核对缺失的包和未就绪的环境。
 
 ## 从头复现
 
@@ -38,7 +48,10 @@ python cases/phase8/verified100/summarize.py
    python "$bench/prepare.py" index
    python "$bench/prepare.py" fetch
    python "$bench/prepare.py" checkout
+   python "$bench/evaluate_verified.py" freeze
    ```
+
+   所有仓库就绪后执行一次 `freeze`，记录当前源码、评测程序和 100 个仓库的版本。续跑同一轮时沿用这份登记文件。
 
 2. 用 uv 安装独立的目标解释器。项目本身仍在原 Anaconda 环境运行。三个构建依赖和测试所需的 Poetry 命令来自[本机实测的构建依赖锁](build-tools.lock)和[Poetry 工具锁](poetry-cli.lock)。这两个清单只用于安装工具。各仓库的业务依赖来自作者自己的锁。构建 `psycopg2` 和 `mysqlclient` 还需要本机 PostgreSQL、MySQL 或兼容客户端的开发工具。
 

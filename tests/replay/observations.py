@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from corecoder.tools.scoped_source import version_digest
+from depagent.tools.scoped_source import version_digest
 
 SOURCE = Path("geojson_pydantic/features.py")
 IMPORT_LINE = "from pydantic.generics import GenericModel"

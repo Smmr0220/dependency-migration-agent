@@ -4,9 +4,9 @@ import gzip
 import json
 from hashlib import file_digest
 
-from evaluate_verified import EVIDENCE, verify
+from evaluate_verified import verify
 from packages import BUILD_TOOLS, STORE, WHEELS, requirements
-from prepare import BASE, git, rows, save
+from prepare import BASE, EVIDENCE, git, rows, save
 from suite import test_outcome
 
 

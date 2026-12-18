@@ -87,7 +87,7 @@ def collect_run(output, worker_command, group):
         raise ValueError("Check the pinned V2 interpreter and registered public suite before starting")
     if output is None:
         CACHE.mkdir(exist_ok=True)
-        output = Path(tempfile.mkdtemp(prefix=f"geojson-{group.removeprefix('corecoder-')}-", dir=CACHE))
+        output = Path(tempfile.mkdtemp(prefix=f"geojson-{group.removeprefix('depagent-')}-", dir=CACHE))
     else:
         output = output.resolve()
         output.mkdir(parents=True, exist_ok=False)
@@ -140,7 +140,7 @@ def collect_run(output, worker_command, group):
 
 
 def run(output):
-    _, summary = collect_run(output, [str(CASES / "baseline_worker.py")], "corecoder-generic")
+    _, summary = collect_run(output, [str(CASES / "baseline_worker.py")], "depagent-generic")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     status = summary["verdict"]["status"]
     if summary["stop_reason"] in {"worker_error", "interrupted"} or status == "error":

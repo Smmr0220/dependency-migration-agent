@@ -1,4 +1,4 @@
-"""Historical plan/execute loop for scripted tests. The released agent uses corecoder.migration.agent."""
+"""Historical plan/execute loop for scripted tests. The released agent uses depagent.migration.agent."""
 
 import json
 from collections.abc import Callable, Sequence
@@ -8,7 +8,7 @@ from baseline_worker import CallLimit, OrderedEditsAgent
 from public_checks import RunPublicChecks
 from run_baseline import candidate_patch
 
-from corecoder.tools.scoped_source import SourceEditTool
+from depagent.tools.scoped_source import SourceEditTool
 
 from .repair import failure_location
 

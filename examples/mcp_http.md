@@ -1,8 +1,8 @@
 # Connect a remote MCP tool server
 
-Use the server's **Streamable HTTP endpoint**, usually a path such as `/mcp`. A legacy SSE subscription URL is not interchangeable with it. CoreCoder supports the tools slice of MCP 2025-06-18 and 2025-03-26, without adding an SDK dependency.
+Use the server's **Streamable HTTP endpoint**, usually a path such as `/mcp`. A legacy SSE subscription URL is not interchangeable with it. DepAgent supports the tools slice of MCP 2025-06-18 and 2025-03-26, without adding an SDK dependency.
 
-Put this in `~/.corecoder/mcp.json`, replacing the endpoint and token with your own:
+Put this in `~/.depagent/mcp.json`, replacing the endpoint and token with your own:
 
 ```json
 {
@@ -19,7 +19,7 @@ Put this in `~/.corecoder/mcp.json`, replacing the endpoint and token with your 
 
 `headers` is optional for servers that do not require authentication. Values are literal strings: `${TOKEN}` is not expanded. Keep this local config out of version control. Use HTTPS outside a trusted local network; URL credentials, fragments and redirects are not supported. Connections are direct, without proxy discovery or an OAuth login flow.
 
-Start CoreCoder normally. It initializes the connection and registers the server's tools as `mcp__remote__<tool>`. Those tools go through the ordinary consent gate, plan mode and hooks. A URL config can coexist with local `command` entries in the same `mcpServers` object.
+Start DepAgent normally. It initializes the connection and registers the server's tools as `mcp__remote__<tool>`. Those tools go through the ordinary consent gate, plan mode and hooks. A URL config can coexist with local `command` entries in the same `mcpServers` object.
 
 In the REPL:
 

@@ -5,7 +5,7 @@ from functools import lru_cache
 
 from replay import FIXTURES
 
-from corecoder.migration.agent import DirectMigration as CurrentMigration
+from depagent.migration.agent import DirectMigration as CurrentMigration
 
 
 @lru_cache(maxsize=1)

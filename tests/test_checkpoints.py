@@ -5,9 +5,9 @@ from __future__ import annotations
 import base64
 import json
 
-from corecoder import checkpoints
-from corecoder.tools.edit import EditFileTool
-from corecoder.tools.write import WriteFileTool
+from depagent import checkpoints
+from depagent.tools.edit import EditFileTool
+from depagent.tools.write import WriteFileTool
 
 
 def _simulate_restart():

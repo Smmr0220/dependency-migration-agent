@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from corecoder.migration import declarations
-from corecoder.migration.agent import document_view
-from corecoder.tools.search_migration_docs import SearchMigrationDocs
+from depagent.migration import declarations
+from depagent.migration.agent import document_view
+from depagent.tools.search_migration_docs import SearchMigrationDocs
 
 
 def wheel(site, name, version, files, requirements=()):

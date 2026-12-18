@@ -5,16 +5,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dependency-migration-agent"
-version = "0.13.1"
-description = "A test-guided Python dependency migration agent built on CoreCoder."
+version = "0.1.0"
+description = "Test-guided Python dependency upgrades with scoped edits, recovery and patch verification."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 maintainers = [{ name = "Smmr0220" }]
-authors = [
-    { name = "Yufeng He", email = "40085740+he-yufeng@users.noreply.github.com" },
-]
-keywords = ["ai", "agent", "coding", "cli", "llm", "claude-code"]
+keywords = ["ai", "agent", "coding", "cli", "llm", "dependency-migration"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
@@ -38,7 +35,7 @@ dependencies = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["corecoder"]
+packages = ["depagent"]
 
 [project.optional-dependencies]
 litellm = ["litellm>=1.60.0,<2.0.0"]
@@ -46,7 +43,7 @@ service = ["fastapi>=0.115,<1", "pydantic>=2,<3", "uvicorn>=0.30,<1"]
 dev = ["httpx>=0.27,<1", "pytest>=7.0", "ruff>=0.9.0"]
 
 [project.scripts]
-corecoder = "corecoder.cli:main"
+depagent = "depagent.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Smmr0220/dependency-migration-agent"

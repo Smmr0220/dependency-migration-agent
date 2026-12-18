@@ -11,24 +11,24 @@ from pathlib import Path
 import pydantic
 import pytest
 
-from corecoder.llm import LLMResponse, ToolCall
-from corecoder.migration.agent import DirectMigration
-from corecoder.migration.checks import check_candidate
-from corecoder.migration.cli import add_check_repo_parser, read_submission
-from corecoder.migration.context import RequestBudget
-from corecoder.migration.journal import NeedsReview
-from corecoder.migration.repository import apply_candidate
-from corecoder.migration.run import open_migration_run
-from corecoder.migration.runner import run_migration
-from corecoder.tools.apply_source_edits import ApplySourceEditsTool
-from corecoder.tools.read_check_log import CheckLogs
-from corecoder.tools.run_public_checks import RepositoryChecks, _run_command
-from corecoder.tools.scoped_source import SourceEditTool, SourceReadTool
+from depagent.llm import LLMResponse, ToolCall
+from depagent.migration.agent import DirectMigration
+from depagent.migration.checks import check_candidate
+from depagent.migration.cli import add_check_repo_parser, read_submission
+from depagent.migration.context import RequestBudget
+from depagent.migration.journal import NeedsReview
+from depagent.migration.repository import apply_candidate
+from depagent.migration.run import open_migration_run
+from depagent.migration.runner import run_migration
+from depagent.tools.apply_source_edits import ApplySourceEditsTool
+from depagent.tools.read_check_log import CheckLogs
+from depagent.tools.run_public_checks import RepositoryChecks, _run_command
+from depagent.tools.scoped_source import SourceEditTool, SourceReadTool
 
 
 def git(repo, *args):
     return subprocess.run(
-        ["git", "-c", "user.name=CoreCoder Test", "-c", "user.email=test@example.invalid",
+        ["git", "-c", "user.name=DepAgent Test", "-c", "user.email=test@example.invalid",
          "-c", "commit.gpgsign=false", *args],
         cwd=repo, capture_output=True, check=True,
     ).stdout
@@ -77,9 +77,9 @@ def make_task(args):
 
 
 def test_json_task_from_outside_its_directory_matches_inline_and_http(orders, tmp_path, monkeypatch):
-    from corecoder import cli
-    from corecoder.migration import runner
-    from corecoder.migration.submission import TaskSubmission
+    from depagent import cli
+    from depagent.migration import runner
+    from depagent.migration.submission import TaskSubmission
 
     repo, _ = orders
     monkeypatch.chdir(tmp_path)
@@ -101,7 +101,7 @@ def test_json_task_from_outside_its_directory_matches_inline_and_http(orders, tm
     output = tmp_path / "new migration"
     monkeypatch.setattr(runner, "configured_model", lambda *a, **kw: object())
     monkeypatch.setattr(runner, "run_migration", capture)
-    monkeypatch.setattr(sys, "argv", ["corecoder", "migrate-repo", "--task", str(spec), "--output", str(output)])
+    monkeypatch.setattr(sys, "argv", ["depagent", "migrate-repo", "--task", str(spec), "--output", str(output)])
     with pytest.raises(SystemExit) as exit_info:
         cli.main()
     assert exit_info.value.code == 0
@@ -114,12 +114,12 @@ def test_json_task_from_outside_its_directory_matches_inline_and_http(orders, tm
     ("{}", ["--repeatable-check"], "inline fields"), ("{}", ["--check", "python", "-V"], "inline fields"),
 ])
 def test_invalid_task_file_never_starts_a_run(tmp_path, monkeypatch, capsys, contents, extra, error):
-    from corecoder import cli
+    from depagent import cli
 
     task = tmp_path / "task.json"
     task.write_text(contents)
     output = tmp_path / "new migration"
-    monkeypatch.setattr(sys, "argv", ["corecoder", "migrate-repo", "--task", str(task), "--output", str(output), *extra])
+    monkeypatch.setattr(sys, "argv", ["depagent", "migrate-repo", "--task", str(task), "--output", str(output), *extra])
     with pytest.raises(SystemExit) as exit_info:
         cli.main()
     assert exit_info.value.code == 2 and error in capsys.readouterr().err
@@ -129,8 +129,8 @@ def test_invalid_task_file_never_starts_a_run(tmp_path, monkeypatch, capsys, con
 def test_direct_migration_of_unregistered_repo_retests_fresh_candidate(orders, tmp_path):
     repo, _ = orders
     cache = Path(__file__).resolve().parents[1] / ".tmp/geojson-pydantic"
-    old = Path(os.environ.get("CORECODER_TEST_V1_PYTHON", cache / "v1/bin/python"))
-    target = Path(os.environ.get("CORECODER_TEST_V2_PYTHON", cache / "v2/bin/python"))
+    old = Path(os.environ.get("DEPAGENT_TEST_V1_PYTHON", cache / "v1/bin/python"))
+    target = Path(os.environ.get("DEPAGENT_TEST_V2_PYTHON", cache / "v2/bin/python"))
     if not old.is_file() or not target.is_file():
         pytest.skip("The external-repository integration check needs both Pydantic environments")
 
@@ -198,8 +198,8 @@ def test_direct_migration_of_unregistered_repo_retests_fresh_candidate(orders, t
     ("length", []), (None, []), ("length", [ToolCall("partial", "read_file", {})]),
 ])
 def test_no_progress_reports_why_the_last_model_turn_ended(orders, tmp_path, monkeypatch, capsys, finish_reason, calls):
-    from corecoder import cli
-    from corecoder.migration import execution, runner
+    from depagent import cli
+    from depagent.migration import execution, runner
 
     class NoActionModel:
         model, extra = "scripted", {"max_tokens": 128}
@@ -215,7 +215,7 @@ def test_no_progress_reports_why_the_last_model_turn_ended(orders, tmp_path, mon
     monkeypatch.setattr(runner, "configured_model", lambda *a, **kw: NoActionModel())
     directory = tmp_path / "idle"
     args = task_args(orders[0], sys.executable, sys.executable)
-    monkeypatch.setattr(sys, "argv", ["corecoder", "migrate-repo", "--output", str(directory), *args[1:]])
+    monkeypatch.setattr(sys, "argv", ["depagent", "migrate-repo", "--output", str(directory), *args[1:]])
     with pytest.raises(SystemExit) as exit_info:
         cli.main()
     assert exit_info.value.code == 1
@@ -236,7 +236,7 @@ def test_reopen_same_migration_in_a_new_process(orders, tmp_path):
     directory = tmp_path / "run #1"
     probe = """\
 import json, os, sys
-from corecoder.migration.run import open_migration_run
+from depagent.migration.run import open_migration_run
 try:
     with open_migration_run(sys.argv[1]) as run:
         print(json.dumps(run.snapshot()), flush=True)
@@ -387,10 +387,10 @@ def test_late_failure_still_reaches_model_when_archive_only_retained_progress(or
 
 def test_cli_on_unregistered_repository(orders, tmp_path):
     cache = Path(__file__).resolve().parents[1] / ".tmp" / "geojson-pydantic"
-    old = Path(os.environ.get("CORECODER_TEST_V1_PYTHON", cache / "v1/bin/python"))
-    target = Path(os.environ.get("CORECODER_TEST_V2_PYTHON", cache / "v2/bin/python"))
+    old = Path(os.environ.get("DEPAGENT_TEST_V1_PYTHON", cache / "v1/bin/python"))
+    target = Path(os.environ.get("DEPAGENT_TEST_V2_PYTHON", cache / "v2/bin/python"))
     if not old.is_file() or not target.is_file():
-        pytest.skip("Set CORECODER_TEST_V1_PYTHON and CORECODER_TEST_V2_PYTHON for the real two-environment check")
+        pytest.skip("Set DEPAGENT_TEST_V1_PYTHON and DEPAGENT_TEST_V2_PYTHON for the real two-environment check")
     repo, patch = orders
     status_before = git(repo, "status", "--porcelain")
     patch_file = tmp_path / "candidate.patch"
@@ -398,7 +398,7 @@ def test_cli_on_unregistered_repository(orders, tmp_path):
 
     def run(*options, check=("-m", "unittest", "-v", "test_orders")):
         proc = subprocess.run(
-            [sys.executable, "-m", "corecoder", *task_args(repo, old, target, *options, check=check)],
+            [sys.executable, "-m", "depagent", *task_args(repo, old, target, *options, check=check)],
             capture_output=True, text=True, check=False,
         )
         return proc.returncode, json.loads(proc.stdout)

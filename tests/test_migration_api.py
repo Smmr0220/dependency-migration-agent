@@ -12,11 +12,11 @@ from dataclasses import asdict
 
 import pytest
 
-from corecoder.llm import LLM
-from corecoder.migration.runner import model_configuration
-from corecoder.migration.service.registry import TaskRegistry, service_config
-from corecoder.migration.service.worker import handle_job, job_run, run_service_worker
-from corecoder.tools.run_public_checks import RepositoryChecks
+from depagent.llm import LLM
+from depagent.migration.runner import model_configuration
+from depagent.migration.service.registry import TaskRegistry, service_config
+from depagent.migration.service.worker import handle_job, job_run, run_service_worker
+from depagent.tools.run_public_checks import RepositoryChecks
 from tests.test_repo_checks import git
 
 
@@ -25,7 +25,7 @@ def open_client(tmp_path):
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
 
-    from corecoder.migration.service.api import create_app
+    from depagent.migration.service.api import create_app
 
     def open_again():
         return TestClient(create_app(tmp_path / "state #1"))
@@ -144,7 +144,7 @@ def test_concurrent_retries_find_first_commit_even_when_branch_moves(tmp_path, s
 
 
 def test_queued_71_database_upgrades_in_place(tmp_path, submission, open_client):
-    from corecoder.migration.service.api import TaskSubmission
+    from depagent.migration.service.api import TaskSubmission
 
     directory = tmp_path / "state #1"
     directory.mkdir()
@@ -218,7 +218,7 @@ def test_failed_task_artifacts_match_the_durable_report(submission, open_client,
 def test_persistent_worker_waits_for_new_submissions(submission, open_client, tmp_path):
     directory = tmp_path / "state #1"
     with open_client() as client:
-        proc = subprocess.Popen([sys.executable, "-m", "corecoder", "migration-worker", "--state-dir", str(directory)])
+        proc = subprocess.Popen([sys.executable, "-m", "depagent", "migration-worker", "--state-dir", str(directory)])
         try:
             deadline = time.monotonic() + 30
             while not (directory / "service-worker.lock").exists():

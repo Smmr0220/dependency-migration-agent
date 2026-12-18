@@ -7,9 +7,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from corecoder.migration.agent import FaultEvidence
-from corecoder.migration.context import RequestBudget, numbered_rows, prepare_request, short_log
-from corecoder.tools.read_check_log import CheckLogs
+from depagent.migration.agent import FaultEvidence
+from depagent.migration.context import RequestBudget, numbered_rows, prepare_request, short_log
+from depagent.tools.read_check_log import CheckLogs
 
 
 def build(evidence, budget, tools=(), *, focused=False):

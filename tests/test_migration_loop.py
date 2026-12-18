@@ -7,8 +7,8 @@ from typing import ClassVar
 
 import pytest
 
-from corecoder.llm import LLMResponse, ToolCall
-from corecoder.tools.base import Tool
+from depagent.llm import LLMResponse, ToolCall
+from depagent.tools.base import Tool
 
 
 @pytest.fixture

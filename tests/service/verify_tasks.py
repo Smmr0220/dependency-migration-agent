@@ -72,8 +72,8 @@ def wait_event(root, event, minimum=1):
 def verify(root, mode, scenario):
     root.mkdir(parents=True, exist_ok=False)
     model = "qwen38-flash-next" if mode == "live" else "archived-decisions"
-    env = {"CORECODER_MODEL": model, "CORECODER_MAX_CONTEXT": "16384", "CORECODER_MAX_TOKENS": "3072",
-           "CORECODER_TEMPERATURE": "0", "OPENAI_BASE_URL": MODEL_URL, "CORECODER_API_KEY": "local",
+    env = {"DEPAGENT_MODEL": model, "DEPAGENT_MAX_CONTEXT": "16384", "DEPAGENT_MAX_TOKENS": "3072",
+           "DEPAGENT_TEMPERATURE": "0", "OPENAI_BASE_URL": MODEL_URL, "DEPAGENT_API_KEY": "local",
            "NO_PROXY": "localhost,127.0.0.1", "no_proxy": "localhost,127.0.0.1", "RECOVERY_DECISIONS": mode,
            "RECOVERY_SIGNAL": "KILL"}
     body = json.loads(INPUT.read_bytes())
@@ -188,7 +188,7 @@ def verify(root, mode, scenario):
     assert sha256(patch).hexdigest() == summary["patch_sha256"] and summary["task_id"] == task_id
     if mode == "archived":
         assert patch == (REFERENCE / "candidate.patch").read_bytes() and (summary["rounds"], measured["disk_replace"]) == (11, 3)
-    external = subprocess.run([sys.executable, "-m", "corecoder", "check-repo", "--patch",
+    external = subprocess.run([sys.executable, "-m", "depagent", "check-repo", "--patch",
                                str(root / "candidate.patch"), *repo_args()], cwd=ROOT, capture_output=True, text=True, check=False)
     verified = json.loads(external.stdout)
     save(root / "independent.json", verified)

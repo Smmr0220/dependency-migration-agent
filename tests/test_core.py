@@ -10,10 +10,10 @@ from unittest import mock
 import pytest
 from openai import BadRequestError
 
-from corecoder import ALL_TOOLS, LLM, Agent, Config, __version__
-from corecoder import session as session_module
-from corecoder.context import ContextManager, estimate_tokens
-from corecoder.session import list_sessions, load_session, save_session
+from depagent import ALL_TOOLS, LLM, Agent, Config, __version__
+from depagent import session as session_module
+from depagent.context import ContextManager, estimate_tokens
+from depagent.session import list_sessions, load_session, save_session
 from tests.conftest import get_tool
 
 
@@ -24,75 +24,36 @@ def test_version():
     assert __version__ == m.group(1)
 
 
-def test_readme_line_counts_are_current():
-    # Keep the upstream source inventory consistent with the package.
+def test_documented_migration_commands_parse(monkeypatch):
+    """The installation guide uses the installed console entry point and real task files."""
+    import shlex
+
+    from depagent.cli import _parse_args
+    from depagent.migration.cli import read_submission
+
     root = Path(__file__).resolve().parent.parent
-    engine_files = [
-        root / "corecoder" / name
-        for name in ("agent.py", "llm.py", "context.py", "session.py")
-    ]
-    engine_files += sorted((root / "corecoder" / "tools").glob("*.py"))
-    package_files = sorted((root / "corecoder").rglob("*.py"))
-
-    def net_lines(path: Path) -> int:
-        return sum(
-            1
-            for line in path.read_text(encoding="utf-8").splitlines()
-            if line.strip() and not line.strip().startswith("#")
-        )
-
-    engine = sum(net_lines(f) for f in engine_files)
-    physical = sum(
-        len(f.read_text(encoding="utf-8").splitlines()) for f in package_files
-    )
-    package_net = sum(net_lines(f) for f in package_files)
-
-    readme = (root / "README.md").read_text(encoding="utf-8")
-    assert f"engine-{engine}_LoC" in readme
-    assert f"{len(package_files)} files" in readme
-    assert f"{physical:,} physical lines" in readme
-    assert f"{package_net:,} net" in readme
+    monkeypatch.chdir(root)
+    guide = (root / "README.md").read_text(encoding="utf-8")
+    commands = re.findall(r"^depagent (?:check-repo|migrate-repo) .+$", guide, re.MULTILINE)
+    assert {shlex.split(line)[1] for line in commands} == {"check-repo", "migrate-repo"}
+    for line in commands:
+        monkeypatch.setattr("sys.argv", shlex.split(line))
+        args = _parse_args()
+        assert args.task.is_file()
+        assert read_submission(args).check
+        if args.command == "check-repo":
+            assert args.patch.is_file()
 
 
-def test_doc_python_line_references_are_current():
-    # Prose across the READMEs and essays cites per-file line counts like
-    # `agent.py` (240 lines) / `agent.py`（240 行）/ `llm.py`, 332 lines. Those
-    # drifted before; sweep every one against the real file so a code change
-    # that grows a file rings here instead of lying in the docs.
+def test_documentation_local_links_resolve():
     root = Path(__file__).resolve().parent.parent
-    ref_re = re.compile(
-        r"((?:corecoder/)?(?:tools/)?[a-z_]+\.py)[^()\n]{0,25}?(\d+)\s*(?:lines|行)(?!\s*(?:上下|多|来))"
-    )
-    actual = {
-        # POSIX form so the forward-slash references resolve on Windows too
-        p.relative_to(root).as_posix(): len(p.read_text(encoding="utf-8").splitlines())
-        for p in (root / "corecoder").rglob("*.py")
-    }
-
-    def resolve(ref: str) -> int | None:
-        for candidate in (ref, f"corecoder/{ref}", f"corecoder/tools/{ref.rsplit('/', 1)[-1]}"):
-            if candidate in actual:
-                return actual[candidate]
-        return None
-
-    docs = [root / "README.md", root / "docs/usage.md"] + sorted(
-        (root / "docs/upstream").glob("*.md")
-    )
-    stale = []
+    docs = [root / "README.md", root / "NOTICE.md", root / "docs/usage.md", root / "tests/README.md",
+            *sorted((root / "cases").rglob("README.md")), root / "cases/phase8/verified100/RESULTS.md"]
     for doc in docs:
-        text = doc.read_text(encoding="utf-8")
-        for m in ref_re.finditer(text):
-            # hedged figures ("about 200 lines", 约 200 行) are rhetoric, not pins
-            if "about" in m.group(0) or "约" in m.group(0):
+        for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+            if "://" in link or link.startswith("#"):
                 continue
-            real = resolve(m.group(1))
-            assert real is not None, f"{doc.name}: unresolvable file reference {m.group(1)}"
-            if real != int(m.group(2)):
-                line_no = text[: m.start()].count("\n") + 1
-                stale.append(
-                    f"{doc.name}:{line_no}: {m.group(1)} cites {m.group(2)}, actual {real}"
-                )
-    assert not stale, "stale line-count references:\n" + "\n".join(stale)
+            assert (doc.parent / link.split("#", 1)[0]).exists(), f"{doc.name}: broken link {link}"
 
 
 def test_public_api_exports():
@@ -104,15 +65,15 @@ def test_public_api_exports():
 
 
 def test_config_from_env(monkeypatch):
-    monkeypatch.setenv("CORECODER_MODEL", "test-model")
+    monkeypatch.setenv("DEPAGENT_MODEL", "test-model")
     c = Config.from_env()
     assert c.model == "test-model"
 
 
 def test_config_defaults(monkeypatch):
     # clear relevant env vars without leaking the change into other tests
-    monkeypatch.delenv("CORECODER_MODEL", raising=False)
-    monkeypatch.delenv("CORECODER_MAX_TOKENS", raising=False)
+    monkeypatch.delenv("DEPAGENT_MODEL", raising=False)
+    monkeypatch.delenv("DEPAGENT_MAX_TOKENS", raising=False)
 
     c = Config.from_env()
     assert c.model == "gpt-5.5"
@@ -130,7 +91,7 @@ def test_estimate_tokens():
 
 
 def test_estimate_tokens_tiered_by_content():
-    from corecoder.context import _approx_tokens
+    from depagent.context import _approx_tokens
 
     prose = "The quick brown fox jumps over the lazy dog. " * 10  # 460 prose chars
     cjk = "你好世界，这是一段中文。" * 20  # 260 hanzi-ish chars
@@ -233,7 +194,7 @@ def test_list_sessions():
 # --- Cost estimation ---
 
 def test_cost_estimation_known_model():
-    from corecoder.llm import LLM
+    from depagent.llm import LLM
     llm = LLM.__new__(LLM)
     llm.model = "gpt-5.4"
     llm.total_prompt_tokens = 1_000_000
@@ -243,7 +204,7 @@ def test_cost_estimation_known_model():
     assert cost == 2.5 + 7.5  # $2.5/M in + $15/M out * 0.5M
 
 def test_cost_estimation_kimi_k3():
-    from corecoder.llm import LLM
+    from depagent.llm import LLM
     llm = LLM.__new__(LLM)
     llm.model = "kimi-k3"
     llm.total_prompt_tokens = 1_000_000
@@ -254,7 +215,7 @@ def test_cost_estimation_kimi_k3():
 
 
 def test_cost_estimation_unknown_model():
-    from corecoder.llm import LLM
+    from depagent.llm import LLM
     llm = LLM.__new__(LLM)
     llm.model = "some-custom-model"
     llm.total_prompt_tokens = 1000
@@ -263,7 +224,7 @@ def test_cost_estimation_unknown_model():
 
 
 def _llm_at(model, prompt_tokens=1_000_000, completion_tokens=500_000):
-    from corecoder.llm import LLM
+    from depagent.llm import LLM
     llm = LLM.__new__(LLM)
     llm.model = model
     llm.total_prompt_tokens = prompt_tokens
@@ -272,7 +233,7 @@ def _llm_at(model, prompt_tokens=1_000_000, completion_tokens=500_000):
 
 
 def test_pricing_json_overrides_and_extends_the_builtin_table(monkeypatch, tmp_path):
-    from corecoder import llm as llm_module
+    from depagent import llm as llm_module
     custom = tmp_path / "pricing.json"
     custom.write_text(
         json.dumps({"gpt-5.4": [100, 200], "my-own-model": [1, 2]}), encoding="utf-8"
@@ -285,7 +246,7 @@ def test_pricing_json_overrides_and_extends_the_builtin_table(monkeypatch, tmp_p
 
 @pytest.mark.parametrize("content", ["{not json", '{"gpt-5.4": "cheap"}', '[1, 2]'])
 def test_a_broken_pricing_json_falls_back_to_the_builtin_table(monkeypatch, tmp_path, content):
-    from corecoder import llm as llm_module
+    from depagent import llm as llm_module
     broken = tmp_path / "pricing.json"
     broken.write_text(content, encoding="utf-8")
     monkeypatch.setattr(llm_module, "PRICING_FILE", broken)
@@ -296,7 +257,7 @@ def test_a_broken_pricing_json_falls_back_to_the_builtin_table(monkeypatch, tmp_
 # --- Changed files tracking ---
 
 def test_edit_tracks_changed_files(tmp_path):
-    from corecoder.tools.edit import _changed_files
+    from depagent.tools.edit import _changed_files
     _changed_files.clear()
     edit = get_tool("edit_file")
     path = tmp_path / "sample.py"
@@ -307,7 +268,7 @@ def test_edit_tracks_changed_files(tmp_path):
 
 
 def test_write_tracks_changed_files(tmp_path):
-    from corecoder.tools.edit import _changed_files
+    from depagent.tools.edit import _changed_files
     _changed_files.clear()
     write = get_tool("write_file")
     path = tmp_path / "tracked.txt"
@@ -321,7 +282,7 @@ def test_write_tracks_changed_files(tmp_path):
 def test_parallel_bash_calls_inherit_and_merge_session_cwd(tmp_path):
     """Pool workers must start from the session cwd, not the launch dir, and a
     cd inside the batch moves the session cwd afterwards."""
-    from corecoder.tools.bash import get_tracked_cwd, set_tracked_cwd
+    from depagent.tools.bash import get_tracked_cwd, set_tracked_cwd
 
     def norm_dir(s: str) -> str:
         # pwd prints the shell's own form: git-bash gives /c/Users/... where
@@ -379,9 +340,9 @@ def test_parallel_edits_to_one_file_both_land(tmp_path):
 
 def test_sub_agent_cwd_does_not_leak_into_parent(tmp_path, monkeypatch):
     """A sub-agent's own cd must not move the parent's tracked cwd."""
-    from corecoder.agent import Agent as CoreAgent
-    from corecoder.tools.agent import AgentTool
-    from corecoder.tools.bash import get_tracked_cwd, set_tracked_cwd
+    from depagent.agent import Agent as CoreAgent
+    from depagent.tools.agent import AgentTool
+    from depagent.tools.bash import get_tracked_cwd, set_tracked_cwd
 
     parent = Agent(llm=LLM.__new__(LLM), tools=[])
     tool = AgentTool()
@@ -405,7 +366,7 @@ def test_sub_agent_cwd_does_not_leak_into_parent(tmp_path, monkeypatch):
 
 def test_reset_clears_todo_list():
     """/reset must drop the dead conversation's checklist from the system prompt."""
-    from corecoder.tools.todo import TodoWriteTool
+    from depagent.tools.todo import TodoWriteTool
 
     todo = TodoWriteTool()
     agent = Agent(llm=LLM.__new__(LLM), tools=[todo])
@@ -432,7 +393,7 @@ def test_agent_tool_scope_is_per_instance():
 
 def test_exec_tool_distinguishes_bad_args_from_internal_error():
     """A TypeError raised inside a tool must not be reported as bad arguments."""
-    from corecoder.tools.base import Tool
+    from depagent.tools.base import Tool
 
     class _Boom(Tool):
         name = "boom"
@@ -478,7 +439,7 @@ def test_interrupt_backfills_missing_tool_replies():
 
 def test_todo_list_is_injected_into_system_context():
     """After a todo_write call, the next request must carry the list in the system message."""
-    from corecoder.tools.todo import TodoWriteTool
+    from depagent.tools.todo import TodoWriteTool
     todo = TodoWriteTool()
     agent = Agent(llm=LLM.__new__(LLM), tools=[todo])
 
@@ -494,7 +455,7 @@ def test_todo_list_is_injected_into_system_context():
 
 def test_todo_injection_tracks_updates():
     """The injection is rebuilt every round: updates show, an empty list injects nothing."""
-    from corecoder.tools.todo import TodoWriteTool
+    from depagent.tools.todo import TodoWriteTool
     todo = TodoWriteTool()
     agent = Agent(llm=LLM.__new__(LLM), tools=[todo])
 
@@ -1018,7 +979,7 @@ class TestMidStreamRetry:
             _DyingStream(self._connection_error()),
             self._good_stream(),
         ]
-        with mock.patch("corecoder.llm.time.sleep"):
+        with mock.patch("depagent.llm.time.sleep"):
             result = llm.chat(messages=[{"role": "user", "content": "hi"}])
         assert result.content == "full"
         assert create.call_count == 2
@@ -1033,7 +994,7 @@ class TestMidStreamRetry:
             _DyingStream(self._server_error()),
             self._good_stream(),
         ]
-        with mock.patch("corecoder.llm.time.sleep"):
+        with mock.patch("depagent.llm.time.sleep"):
             result = llm.chat(messages=[{"role": "user", "content": "hi"}])
         assert result.content == "full"
         assert create.call_count == 2
@@ -1056,6 +1017,6 @@ class TestMidStreamRetry:
         ]
         from openai import APIConnectionError
 
-        with mock.patch("corecoder.llm.time.sleep"), pytest.raises(APIConnectionError):
+        with mock.patch("depagent.llm.time.sleep"), pytest.raises(APIConnectionError):
             llm.chat(messages=[{"role": "user", "content": "hi"}])
         assert create.call_count == 3

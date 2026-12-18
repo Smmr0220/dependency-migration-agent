@@ -7,7 +7,7 @@ from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
 
-from corecoder.migration import docs as migration_docs
+from depagent.migration import docs as migration_docs
 
 QUERY_SET = Path(__file__).resolve().parent / "retrieval" / "queries.json"
 

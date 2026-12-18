@@ -14,13 +14,13 @@ from frozen_agent import DirectMigration
 from replay import FIXTURES, ROOT, load_runs
 from verify_request_budget import FAULT, fixed_samples, require, state_of
 
-from corecoder.llm import LLMResponse, ToolCall
-from corecoder.migration.agent import EDIT, MORE
-from corecoder.migration.context import numbered_rows
-from corecoder.migration.repository import RepositoryTask
-from corecoder.migration.runner import run_migration
-from corecoder.tools.read_check_log import CheckLogs
-from corecoder.tools.scoped_source import CheckoutSources
+from depagent.llm import LLMResponse, ToolCall
+from depagent.migration.agent import EDIT, MORE
+from depagent.migration.context import numbered_rows
+from depagent.migration.repository import RepositoryTask
+from depagent.migration.runner import run_migration
+from depagent.tools.read_check_log import CheckLogs
+from depagent.tools.scoped_source import CheckoutSources
 
 CONTROL = "geojson_pydantic/control.py"
 COMMENT = "  # phase 5.4"

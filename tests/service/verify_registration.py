@@ -32,11 +32,11 @@ class ModelProbe(BaseHTTPRequestHandler):
 @contextmanager
 def api_process(directory, log_name, model_url, *, env_overrides=None):
     log_path = directory / log_name
-    env = os.environ | {"OPENAI_BASE_URL": model_url, "CORECODER_BASE_URL": model_url,
-                        "OPENAI_API_KEY": "local", "CORECODER_API_KEY": "local"} | (env_overrides or {})
+    env = os.environ | {"OPENAI_BASE_URL": model_url, "DEPAGENT_BASE_URL": model_url,
+                        "OPENAI_API_KEY": "local", "DEPAGENT_API_KEY": "local"} | (env_overrides or {})
     with log_path.open("w") as log:
         process = subprocess.Popen(
-            [sys.executable, "-m", "corecoder", "serve-migrations", "--state-dir", str(directory / "registry"), "--port", "0"],
+            [sys.executable, "-m", "depagent", "serve-migrations", "--state-dir", str(directory / "registry"), "--port", "0"],
             cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
         )
     try:

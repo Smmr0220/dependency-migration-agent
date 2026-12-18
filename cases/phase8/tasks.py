@@ -14,7 +14,7 @@ from screen import HERE, PYTEST
 sys.path.insert(0, str(ROOT / "cases"))
 from verify import CASES, REGISTRY
 
-from corecoder.migration.submission import TaskSubmission
+from depagent.migration.submission import TaskSubmission
 
 PUBLIC_EXAMPLES = {
     "account-profile": "from types import SimpleNamespace; from app import read_profile; x=read_profile(SimpleNamespace(user_id=17,name='Li')); assert (x.user_id,x.name)==(17,'Li')",
@@ -41,7 +41,7 @@ def synthetic_repo(name):
                 "-C",
                 path,
                 "-c",
-                "user.name=CoreCoder Evaluation",
+                "user.name=DepAgent Evaluation",
                 "-c",
                 "user.email=eval@localhost",
                 "-c",

@@ -8,8 +8,8 @@ from stat import S_IMODE
 
 import pytest
 
-from corecoder import checkpoints
-from corecoder.tools.scoped_source import CheckoutSources, SourceEditTool, SourceReadTool
+from depagent import checkpoints
+from depagent.tools.scoped_source import CheckoutSources, SourceEditTool, SourceReadTool
 
 
 @pytest.fixture

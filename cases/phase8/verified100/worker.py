@@ -8,7 +8,7 @@ from pathlib import Path
 from adapter import official_checks
 from prepare import ROOT
 
-from corecoder.migration.repository import RepositoryTask
+from depagent.migration.repository import RepositoryTask
 
 
 if __name__ == "__main__":

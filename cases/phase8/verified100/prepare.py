@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = ROOT / ".tmp/phase8-expanded/verified"
+EVIDENCE = BASE / "evidence"
 DATA = ROOT / ".tmp/phase8-verified.jsonl"
 DATA_SHA = "eafedd60f623234fad760bf82a271cad98047ddcc2fdeed32cc89e96408ed3a9"
 FIELDS = ("repo_name", "commit_hash", "test_type", "test_files", "test_count", "related_modules", "difficulty",
@@ -89,7 +90,7 @@ def checkout(row):
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=True)
     # Store the official initial harness as a separate commit so every task sees the same starting point.
     git(work, "add", "-A", "-f", "--", ".")
-    git(work, "-c", "user.name=CoreCoder evaluation", "-c", "user.email=eval@localhost",
+    git(work, "-c", "user.name=DepAgent evaluation", "-c", "user.email=eval@localhost",
         "-c", "commit.gpgsign=false", "commit", "-qm", "Official Verified task harness")
     git(work, "tag", "tm-harness")
 
@@ -102,7 +103,9 @@ def index(items):
         assets.mkdir(parents=True, exist_ok=True)
         (assets / "target-lock.txt").write_text(row["assets"]["dependency_versions"])
         (assets / "Dockerfile").write_text(row["assets"]["dockerfile"])
-    save(HERE / "manifest.json", {"edition": "TimeMachine-bench Verified", "dataset_sha256": DATA_SHA, "repositories": metadata})
+    expected = json.loads((HERE / "manifest.json").read_bytes())
+    if expected["dataset_sha256"] != DATA_SHA or metadata != expected["repositories"]:
+        raise ValueError("Verified metadata differs from the published manifest")
 
 
 if __name__ == "__main__":

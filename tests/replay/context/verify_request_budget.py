@@ -11,11 +11,11 @@ from pathlib import Path
 from frozen_agent import DirectMigration
 from replay import FIXTURES, ROOT, load_runs, sample_contents
 
-from corecoder.llm import LLM, LLMResponse, ToolCall
-from corecoder.migration.agent import EDIT, MORE
-from corecoder.migration.context import InputBudgetExceeded, RequestBudget, numbered_rows
-from corecoder.tools.read_check_log import CheckLogs
-from corecoder.tools.scoped_source import CheckoutSources
+from depagent.llm import LLM, LLMResponse, ToolCall
+from depagent.migration.agent import EDIT, MORE
+from depagent.migration.context import InputBudgetExceeded, RequestBudget, numbered_rows
+from depagent.tools.read_check_log import CheckLogs
+from depagent.tools.scoped_source import CheckoutSources
 
 REFERENCE = FIXTURES / "requests.json"
 FAULT = "geojson_pydantic/features.py"

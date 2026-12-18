@@ -6,7 +6,7 @@ import sys
 from hashlib import sha256
 from pathlib import Path
 
-from corecoder.tools.search_migration_docs import SearchMigrationDocs
+from depagent.tools.search_migration_docs import SearchMigrationDocs
 
 CHECK_TOOL = "run_public_checks"
 

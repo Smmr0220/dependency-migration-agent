@@ -11,7 +11,7 @@ build/
 venv/
 .mypy_cache/
 .ruff_cache/
-.corecoder_history
+.depagent_history
 .DS_Store
 .pytest_cache/
 .tmp/
@@ -22,6 +22,3 @@ venv/
 /AGENTS.md
 /.state/
 /runs/
-/cases/phase8/verified100/evidence/attempts/
-/cases/phase8/verified100/evidence/target/
-/cases/phase8/verified100/evidence/controls/

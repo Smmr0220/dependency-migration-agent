@@ -14,13 +14,13 @@ from pathlib import Path
 
 import pytest
 
-from corecoder.tools.read_check_log import CheckLogs
+from depagent.tools.read_check_log import CheckLogs
 from tests.recovery.verify_recovery import CACHE, CHECKS, HERE, REFERENCE, repo_args, rows
 
 pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="Linux SIGKILL and process-group recovery")
 WORKER = [sys.executable, str(HERE / "fault_worker.py")]
-CLI = [sys.executable, "-m", "corecoder"]
-ENV = os.environ | {"RECOVERY_DECISIONS": "archived", "CORECODER_MAX_TOKENS": "3072", "CORECODER_MAX_CONTEXT": "16384",
+CLI = [sys.executable, "-m", "depagent"]
+ENV = os.environ | {"RECOVERY_DECISIONS": "archived", "DEPAGENT_MAX_TOKENS": "3072", "DEPAGENT_MAX_CONTEXT": "16384",
                     "RECOVERY_BOUNDARY": "", "RECOVERY_SIGNAL": "KILL"}
 
 

@@ -8,8 +8,8 @@ from pathlib import Path
 from baseline_worker import OrderedEditsAgent
 from public_checks import PUBLIC_CASE, RunPublicChecks
 
-from corecoder.tools.scoped_source import SourceEditTool, SourceReadTool
-from corecoder.tools.search_migration_docs import SearchMigrationDocs
+from depagent.tools.scoped_source import SourceEditTool, SourceReadTool
+from depagent.tools.search_migration_docs import SearchMigrationDocs
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "fixtures/geojson/repair"
 

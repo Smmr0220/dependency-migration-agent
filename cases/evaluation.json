@@ -5,7 +5,7 @@
     "v2": {"python": "3.11.18", "pydantic": "2.0.2", "typing_extensions": "4.16.0", "pydantic-core": "2.1.2", "annotated-types": "0.8.0"}
   },
   "comparison": {
-    "groups": ["bump-pydantic==0.8.0", "corecoder-generic", "corecoder-migration"],
+    "groups": ["bump-pydantic==0.8.0", "depagent-generic", "depagent-migration"],
     "attempts_per_task": 1,
     "model_groups": {"provider": "local Qwen, identical served model ID and configuration", "temperature": 0, "context_tokens": 16384, "max_output_tokens_per_call": 3072, "max_model_calls_per_task": 20, "wall_seconds_per_task": 600},
     "verification_timeout_seconds": 30

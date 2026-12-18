@@ -9,13 +9,13 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from corecoder.llm import LLM, LLMResponse, ToolCall
-from corecoder.migration.cli import add_migrate_parser, read_submission
-from corecoder.migration.execution import MigrationWorker
-from corecoder.migration.run import open_migration_run
-from corecoder.migration.runner import resume_migration, run_migration
-from corecoder.migration.service.registry import TaskRegistry
-from corecoder.migration.service.worker import handle_job
+from depagent.llm import LLM, LLMResponse, ToolCall
+from depagent.migration.cli import add_migrate_parser, read_submission
+from depagent.migration.execution import MigrationWorker
+from depagent.migration.run import open_migration_run
+from depagent.migration.runner import resume_migration, run_migration
+from depagent.migration.service.registry import TaskRegistry
+from depagent.migration.service.worker import handle_job
 
 pytest_plugins = ("tests.test_cross_dependency",)
 

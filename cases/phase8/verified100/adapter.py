@@ -1,4 +1,4 @@
-"""Connect the published target-only task to CoreCoder's normal model and source tools."""
+"""Connect the published target-only task to DepAgent's normal model and source tools."""
 
 import json
 import re
@@ -16,11 +16,11 @@ from prepare import BASE, DATA_SHA, ROOT, git, save
 
 sys.path.insert(1, str(ROOT / "cases/phase8"))
 
-from corecoder.migration import execution
-from corecoder.migration.dependencies import DependencyUpgrade
-from corecoder.migration.repository import RepositoryTask
-from corecoder.tools.run_public_checks import RepositoryChecks, _run_command
-from corecoder.tools.scoped_source import CheckoutSources
+from depagent.migration import execution
+from depagent.migration.dependencies import DependencyUpgrade
+from depagent.migration.repository import RepositoryTask
+from depagent.tools.run_public_checks import RepositoryChecks, _run_command
+from depagent.tools.scoped_source import CheckoutSources
 
 GUIDE_URL = "https://raw.githubusercontent.com/python/cpython/v3.12.11/Doc/whatsnew/3.12.rst"
 GUIDE = BASE / "assets/python-3.12.11.rst"

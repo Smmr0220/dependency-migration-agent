@@ -11,8 +11,8 @@ from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 
-from evaluate_verified import EVIDENCE, GROUPS, verify
-from prepare import BASE, DATA, git, rows, save
+from evaluate_verified import GROUPS, verify
+from prepare import BASE, DATA, EVIDENCE, HERE, git, rows, save
 from suite import test_outcome
 
 SCORER = BASE.parent / "upstream/agents/src/evaluation"
@@ -77,7 +77,7 @@ def audit(series, *, with_infra_makeup=False):
     protocol = verify()
     items = rows()
     entries = EVIDENCE / "attempts"
-    registrations = json.loads((EVIDENCE / "infra/interruption-makeup.json").read_bytes()) if with_infra_makeup else {}
+    registrations = json.loads((HERE / "evidence/infra/interruption-makeup.json").read_bytes()) if with_infra_makeup else {}
     paired_series = {key: spec["series"] for key, spec in registrations.get("pairs", {}).items()}
     pairs = {r["id"]: entries / paired_series.get(r["id"], series) / r["id"] for r in items}
     missing = [r["id"] for r in items if any(not (pairs[r["id"]] / g / "result.json").exists() for g in GROUPS)]

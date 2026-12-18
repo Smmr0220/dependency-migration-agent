@@ -18,11 +18,11 @@ python3.11 -m venv .tmp/jinja-markupsafe/target
 第一个命令检查原始提交，预期旧环境通过，目标环境导入失败。第二个命令启动本地模型，输出目录须用新名称。第三个命令取这次的补丁，在另外的干净副本重验。
 
 ```bash
-corecoder check-repo --task cases/cross-dependency/jinja-submit.json
-export OPENAI_BASE_URL=http://127.0.0.1:8000/v1 CORECODER_MODEL=qwen38-flash-next
-export CORECODER_MAX_CONTEXT=16384 CORECODER_MAX_TOKENS=3072
-corecoder migrate-repo --task cases/cross-dependency/jinja-submit.json --output .tmp/my-jinja-run
-corecoder check-repo --task cases/cross-dependency/jinja-submit.json --patch .tmp/my-jinja-run/candidate.patch
+depagent check-repo --task cases/cross-dependency/jinja-submit.json
+export OPENAI_BASE_URL=http://127.0.0.1:8000/v1 DEPAGENT_MODEL=qwen38-flash-next
+export DEPAGENT_MAX_CONTEXT=16384 DEPAGENT_MAX_TOKENS=3072
+depagent migrate-repo --task cases/cross-dependency/jinja-submit.json --output .tmp/my-jinja-run
+depagent check-repo --task cases/cross-dependency/jinja-submit.json --patch .tmp/my-jinja-run/candidate.patch
 ```
 
 换成[本项目的 GeoJSON 任务单](../service/geojson-submit.json)，同一入口会使用 Pydantic 的版本、文档和业务检查。[GeoJSON 环境准备步骤](../geojson-pydantic/README.md#在新工作区首次准备)

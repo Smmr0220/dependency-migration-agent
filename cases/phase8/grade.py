@@ -7,8 +7,8 @@ from screen import run_suite
 from tasks import PUBLIC_EXAMPLES, SYNTHETIC
 from verify import verify
 
-from corecoder.migration.repository import apply_candidate
-from corecoder.tools.run_public_checks import RepositoryChecks
+from depagent.migration.repository import apply_candidate
+from depagent.tools.run_public_checks import RepositoryChecks
 
 
 def grade(row, task, patch):

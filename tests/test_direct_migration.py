@@ -9,11 +9,11 @@ from unittest.mock import Mock
 
 import pytest
 
-from corecoder.llm import LLMResponse, ToolCall
-from corecoder.migration.agent import EDIT, MORE, DirectMigration, FaultEvidence
-from corecoder.migration.context import RequestBudget, prepare_request
-from corecoder.tools.read_check_log import CheckLogs
-from corecoder.tools.scoped_source import CheckoutSources
+from depagent.llm import LLMResponse, ToolCall
+from depagent.migration.agent import EDIT, MORE, DirectMigration, FaultEvidence
+from depagent.migration.context import RequestBudget, prepare_request
+from depagent.tools.read_check_log import CheckLogs
+from depagent.tools.scoped_source import CheckoutSources
 
 
 def test_recorded_tools_make_the_next_request_a_decision():

@@ -6,7 +6,7 @@
 
 先确定要保住的行为。例如“模板渲染后，已标为安全的 HTML 不会被重复转义”。选择包含这种行为的测试，准备同一份仓库代码能够使用的两套 Python 环境。仅升级依赖时，尽量固定 Python 版本和无关包。
 
-以[示例任务](../cases/service/geojson-submit.json)为起点另存一份。字段定义见[任务解析代码](../corecoder/migration/submission.py)。
+以[示例任务](../cases/service/geojson-submit.json)为起点另存一份。字段定义见[任务解析代码](../depagent/migration/submission.py)。
 
 | 字段 | 填写方式 |
 | --- | --- |
@@ -30,15 +30,15 @@
 ```bash
 task=cases/service/geojson-submit.json
 run=.tmp/try-01
-corecoder check-repo --task "$task"
-corecoder migrate-repo --task "$task" --output "$run"
-corecoder check-repo --task "$task" --patch "$run/candidate.patch"
+depagent check-repo --task "$task"
+depagent migrate-repo --task "$task" --output "$run"
+depagent check-repo --task "$task" --patch "$run/candidate.patch"
 ```
 
 - `target_failed` 说明旧环境检查成功、目标环境失败，可以查看报错并开始迁移。
 - `checks_passed` 说明指定检查通过。审查补丁并根据需要执行更完整的回归测试。
 - `no_new_evidence` 说明连续多轮没有取得新证据或完成编辑。查看任务目录的 `summary.json` 和 `trace.jsonl` 了解停止原因。
-- 执行进程中断时运行 `corecoder resume-migration "$run"`。程序核对工作副本和写入记录。若文件内容与写入前后版本均不符，保留工作目录供人工处理。
+- 执行进程中断时运行 `depagent resume-migration "$run"`。程序核对工作副本和写入记录。若文件内容与写入前后版本均不符，保留工作目录供人工处理。
 
 任务目录中的补丁、检查日志、模型消息、源码与机器路径可能涉及私有信息。请在本地保存，分享前单独审查。使用外部模型服务时，请先确认有权将任务涉及的源码和日志发给该服务。
 
@@ -47,8 +47,8 @@ corecoder check-repo --task "$task" --patch "$run/candidate.patch"
 安装 `python -m pip install -e '.[service]'`。API 接受本机仓库路径和测试命令，请仅在受信任的环境中运行。两个终端使用相同的状态目录。第一条启动 FastAPI，第二条启动后台执行进程。
 
 ```bash
-corecoder serve-migrations --state-dir .tmp/service
-corecoder migration-worker --state-dir .tmp/service
+depagent serve-migrations --state-dir .tmp/service
+depagent migration-worker --state-dir .tmp/service
 ```
 
 第三个终端提交任务。重复发送同一份请求和幂等键会取回原任务。复用该键却改变请求内容时返回 HTTP 409。
@@ -64,4 +64,4 @@ curl -fS "http://127.0.0.1:8001/tasks/$task_id/artifacts/patch" -o .tmp/review.p
 
 任务完成后才能下载产物。将 `patch` 换成 `report` 可以下载检查报告。如需恢复中断任务，向 `POST /tasks/{task_id}/resume` 发送含当前 `attempt` 的 JSON 对象，按响应判断是否重新排队。
 
-[请求接口](../corecoder/migration/service/api.py) · [任务登记与幂等](../corecoder/migration/service/registry.py) · [领取和执行](../corecoder/migration/service/worker.py) · [服务测试](../tests/test_migration_api.py)
+[请求接口](../depagent/migration/service/api.py) · [任务登记与幂等](../depagent/migration/service/registry.py) · [领取和执行](../depagent/migration/service/worker.py) · [服务测试](../tests/test_migration_api.py)

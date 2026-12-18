@@ -9,9 +9,9 @@ from typing import ClassVar
 
 import pytest
 
-from corecoder.llm import ToolCall
-from corecoder.tools.base import Tool
-from corecoder.tools.scoped_source import CheckoutSources, SourceEditTool, SourceReadTool
+from depagent.llm import ToolCall
+from depagent.tools.base import Tool
+from depagent.tools.scoped_source import CheckoutSources, SourceEditTool, SourceReadTool
 
 
 @pytest.fixture

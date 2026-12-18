@@ -6,10 +6,10 @@ import signal
 import sys
 from pathlib import Path
 
-from corecoder.cli import main
-from corecoder.llm import LLMResponse, ToolCall
-from corecoder.migration import runner as migrate_repo
-from corecoder.migration.execution import MigrationWorker
+from depagent.cli import main
+from depagent.llm import LLMResponse, ToolCall
+from depagent.migration import runner as migrate_repo
+from depagent.migration.execution import MigrationWorker
 
 HERE = Path(__file__).resolve().parent
 REFERENCE = HERE.parent / "fixtures/geojson/recovery"

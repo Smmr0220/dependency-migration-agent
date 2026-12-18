@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-from corecoder.tools.scoped_source import CheckoutSources, SourceGrepTool, SourceReadTool
+from depagent.tools.scoped_source import CheckoutSources, SourceGrepTool, SourceReadTool
 
 
 @pytest.fixture

@@ -83,7 +83,7 @@ def verify(registry, case_id, env, patch_path, python):
             raise ValueError("Registered test suite has changed")
         patch = patch_path.read_bytes() if patch_path else b""
         report["patch_sha256"] = sha256(patch).hexdigest()
-        with tempfile.TemporaryDirectory(prefix="corecoder-verify-") as scratch:
+        with tempfile.TemporaryDirectory(prefix="depagent-verify-") as scratch:
             tree = Path(scratch) / "checkout"
             base = prepare_checkout(case_dir, case, tree)
             if patch:

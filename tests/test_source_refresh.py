@@ -8,10 +8,10 @@ from unittest.mock import Mock
 
 import pytest
 
-from corecoder.llm import LLMResponse, ToolCall
-from corecoder.migration.agent import EDIT, MORE, DirectMigration
-from corecoder.migration.context import InputBudgetExceeded, RequestBudget
-from corecoder.tools.scoped_source import CheckoutSources
+from depagent.llm import LLMResponse, ToolCall
+from depagent.migration.agent import EDIT, MORE, DirectMigration
+from depagent.migration.context import InputBudgetExceeded, RequestBudget
+from depagent.tools.scoped_source import CheckoutSources
 
 FAULT = "pkg/feature.py"
 NEIGHBOR = "pkg/nested/feature.py"

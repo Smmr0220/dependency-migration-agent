@@ -8,7 +8,7 @@ from typing import ClassVar
 
 from verify import CACHE, CASES, suite_digest
 
-from corecoder.tools.base import Tool
+from depagent.tools.base import Tool
 
 PUBLIC_CASE = "geojson-pydantic"
 PUBLIC_TESTS = (
@@ -45,7 +45,7 @@ class RunPublicChecks(Tool):
     def _run(self) -> dict:
         if suite_digest(self.case_dir, PUBLIC_TESTS) != self.suite_hash:
             return {"status": "error", "stage": "suite", "tests_run": 0, "detail": "The registered public suite has changed."}
-        with TemporaryDirectory(prefix="corecoder-public-result-") as scratch:
+        with TemporaryDirectory(prefix="depagent-public-result-") as scratch:
             result = Path(scratch) / "behavior.json"
             process = subprocess.run(
                 [TARGET_PYTHON, "-I", "-B", CASES / "_run_checks.py", result],

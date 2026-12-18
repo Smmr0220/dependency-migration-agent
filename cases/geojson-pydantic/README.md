@@ -26,7 +26,7 @@ conda create --yes --clone "$PWD/.tmp/geojson-pydantic/v1" --prefix "$PWD/.tmp/g
 ## 看升级前后的差别
 
 ```bash
-corecoder check-repo --task cases/service/geojson-submit.json
+depagent check-repo --task cases/service/geojson-submit.json
 ```
 
 旧版 Pydantic 1.10.11 下应该通过四项检查。目标版 2.0.2 在导入时失败，终端返回 `target_failed`，退出码为 1。先看输出中的 `target.output`，可以看到程序导入 `GenericModel` 时中断。修复首个错误后，还可能暴露其他问题。
@@ -36,7 +36,7 @@ corecoder check-repo --task cases/service/geojson-submit.json
 下面的命令无需模型。程序在临时副本应用[示例补丁](example.patch)，旧环境仍运行未改动代码，目标环境运行修复后的代码。两边都应通过四项检查。
 
 ```bash
-corecoder check-repo --task cases/service/geojson-submit.json --patch cases/geojson-pydantic/example.patch
+depagent check-repo --task cases/service/geojson-submit.json --patch cases/geojson-pydantic/example.patch
 ```
 
 | 本项目编写的检查 | 验证的行为 |
@@ -50,8 +50,8 @@ corecoder check-repo --task cases/service/geojson-submit.json --patch cases/geoj
 按[运行说明](../../README.md)配置模型后执行。这里不给 Agent 提供示例补丁。检查通过后再把新产出的补丁送到独立副本验证。
 
 ```bash
-corecoder migrate-repo --task cases/service/geojson-submit.json --output .tmp/geojson-01
-corecoder check-repo --task cases/service/geojson-submit.json --patch .tmp/geojson-01/candidate.patch
+depagent migrate-repo --task cases/service/geojson-submit.json --output .tmp/geojson-01
+depagent check-repo --task cases/service/geojson-submit.json --patch .tmp/geojson-01/candidate.patch
 ```
 
 ## 可选的校准测试
