@@ -15,11 +15,17 @@ def main():
     wheel = Path(sys.argv[1]).resolve()
     checkout = Path(__file__).resolve().parent.parent
     import corecoder
+    from corecoder.migration.docs import GUIDE_PATH, GUIDE_SHA256
 
     package = Path(corecoder.__file__).resolve().parent
     assert not package.is_relative_to(checkout / "corecoder"), "checkout shadows the installed wheel"
-    assert corecoder.__version__ == metadata.version("corecoder")
+    assert corecoder.__version__ == metadata.version("dependency-migration-agent")
     with zipfile.ZipFile(wheel) as archive:
+        for resource in (GUIDE_PATH, GUIDE_PATH.parent / "LICENSE"):
+            assert resource.is_relative_to(package)
+            name = resource.relative_to(package.parent).as_posix()
+            assert resource.read_bytes() == archive.read(name) == (checkout / name).read_bytes()
+        assert hashlib.sha256(GUIDE_PATH.read_bytes()).hexdigest() == GUIDE_SHA256
         sources = [name for name in archive.namelist() if name.startswith("corecoder/") and name.endswith(".py")]
         expected = {path.relative_to(checkout).as_posix() for path in (checkout / "corecoder").rglob("*.py")}
         assert set(sources) == expected and len(sources) == len(expected), "wheel source inventory differs"

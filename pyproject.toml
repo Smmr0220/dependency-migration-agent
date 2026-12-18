@@ -4,12 +4,13 @@ requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "corecoder"
+name = "dependency-migration-agent"
 version = "0.13.1"
-description = "Minimal AI coding agent (3,359 lines of Python) inspired by Claude Code. Works with any LLM. (formerly NanoCoder)"
+description = "A test-guided Python dependency migration agent built on CoreCoder."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
+maintainers = [{ name = "Smmr0220" }]
 authors = [
     { name = "Yufeng He", email = "40085740+he-yufeng@users.noreply.github.com" },
 ]
@@ -30,6 +31,7 @@ classifiers = [
 ]
 dependencies = [
     "openai>=1.0",
+    "pydantic>=2,<3",
     "rich>=13.0",
     "prompt_toolkit>=3.0",
     "python-dotenv>=1.0",
@@ -40,15 +42,16 @@ packages = ["corecoder"]
 
 [project.optional-dependencies]
 litellm = ["litellm>=1.60.0,<2.0.0"]
-dev = ["pytest>=7.0", "ruff>=0.9.0"]
+service = ["fastapi>=0.115,<1", "pydantic>=2,<3", "uvicorn>=0.30,<1"]
+dev = ["httpx>=0.27,<1", "pytest>=7.0", "ruff>=0.9.0"]
 
 [project.scripts]
 corecoder = "corecoder.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/he-yufeng/CoreCoder"
-Repository = "https://github.com/he-yufeng/CoreCoder"
-Issues = "https://github.com/he-yufeng/CoreCoder/issues"
+Homepage = "https://github.com/Smmr0220/dependency-migration-agent"
+Repository = "https://github.com/Smmr0220/dependency-migration-agent"
+Issues = "https://github.com/Smmr0220/dependency-migration-agent/issues"
 
 [tool.ruff]
 line-length = 130

@@ -1,0 +1,87 @@
+{
+  "repository": "/opt/fixtures/00000000dependency-migration-agent/.tmp/geojson-pydantic/source",
+  "base": "8a07ab86373fb289c6a4ce34c2105a777debe380",
+  "editable": "geojson_pydantic",
+  "goal": "迁移 GeoJSON 点模型，并保持二维坐标导出的 WKT。 目标环境为原生 Pydantic 2.0.2。可修改 geojson_pydantic/ 内已有的 Python 源码。坐标输出须保留经纬度顺序和西经负号。请运行公开检查，根据实际结果自行定位、修改并复测，尽力完成迁移。结束时说明已验证的结果和剩余问题。缺少几何类型或类型未知时，调用方应仍可捕获 ValidationError，并定位到 type 字段。",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "-v",
+    "check_point_wkt",
+    "check_western_point",
+    "probe_geometry_errors"
+  ],
+  "model": "qwen38-flash-next",
+  "max_calls": 60,
+  "temperature": 0.0,
+  "max_output_tokens": 3072,
+  "rounds": 11,
+  "accepted_edits": 3,
+  "stop_reason": "checks_passed",
+  "baseline": {
+    "status": "passed",
+    "stage": "command",
+    "interpreter": "/opt/fixtures/00000000dependency-migration-agent/.tmp/geojson-pydantic/v1/bin/python",
+    "environment": {
+      "python": "3.11.18",
+      "pydantic": "1.10.11"
+    },
+    "returncode": 0,
+    "output": "test_preserves_longitude_latitude_order (check_point_wkt.PointWktTest.test_preserves_longitude_latitude_order) ... ok\ntest_preserves_negative_longitude (check_western_point.WesternPointWktTest.test_preserves_negative_longitude) ... ok\ntest_missing_geometry_type (probe_geometry_errors.GeometryErrorTest.test_missing_geometry_type) ... ok\ntest_unknown_geometry_type (probe_geometry_errors.GeometryErrorTest.test_unknown_geometry_type) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n",
+    "omitted_output_bytes": 0,
+    "check_log": {
+      "check_id": "check-0001",
+      "environment": "baseline",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "total_bytes": 539,
+      "omitted_bytes": 0,
+      "stored_sha256": "76e148150c8174e599da9c78b9d55e0c6e809661467a6f5429d183dae418b52c",
+      "readable_lines": [
+        1,
+        9
+      ],
+      "exception_line": null,
+      "diagnostic_source": "archive",
+      "diagnostic_lines": [
+        5,
+        9
+      ]
+    }
+  },
+  "target": {
+    "status": "passed",
+    "stage": "command",
+    "interpreter": "/opt/fixtures/00000000dependency-migration-agent/.tmp/geojson-pydantic/v2/bin/python",
+    "environment": {
+      "python": "3.11.18",
+      "pydantic": "2.0.2"
+    },
+    "returncode": 0,
+    "output": "test_preserves_longitude_latitude_order (check_point_wkt.PointWktTest.test_preserves_longitude_latitude_order) ... ok\ntest_preserves_negative_longitude (check_western_point.WesternPointWktTest.test_preserves_negative_longitude) ... ok\ntest_missing_geometry_type (probe_geometry_errors.GeometryErrorTest.test_missing_geometry_type) ... ok\ntest_unknown_geometry_type (probe_geometry_errors.GeometryErrorTest.test_unknown_geometry_type) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n",
+    "omitted_output_bytes": 0,
+    "check_log": {
+      "check_id": "check-0005",
+      "environment": "target",
+      "patch_sha256": "3a1d430175cac2f6db3c99aedd5f8562f0d46f898c0e1aa8c4bf05abcaa102f2",
+      "total_bytes": 539,
+      "omitted_bytes": 0,
+      "stored_sha256": "ee6156115fd96981e101c2e448f64424a8086688539c5af13d66d6023949d553",
+      "readable_lines": [
+        1,
+        9
+      ],
+      "exception_line": null,
+      "diagnostic_source": "archive",
+      "diagnostic_lines": [
+        5,
+        9
+      ]
+    }
+  },
+  "seconds": 601.991,
+  "patch_bytes": 4023,
+  "patch_sha256": "3a1d430175cac2f6db3c99aedd5f8562f0d46f898c0e1aa8c4bf05abcaa102f2",
+  "prompt_tokens": 52007,
+  "completion_tokens": 6028
+}

@@ -1,0 +1,30 @@
+diff --git a/geojson_pydantic/features.py b/geojson_pydantic/features.py
+index 6797d93..08fbd4b 100644
+--- a/geojson_pydantic/features.py
++++ b/geojson_pydantic/features.py
+@@ -3,7 +3,6 @@
+ from typing import Any, Dict, Generic, Iterator, List, Literal, Optional, TypeVar, Union
+ 
+ from pydantic import BaseModel, Field, StrictInt, StrictStr, validator
+-from pydantic.generics import GenericModel
+ 
+ from geojson_pydantic.geo_interface import GeoInterfaceMixin
+ from geojson_pydantic.geometries import Geometry, GeometryCollection
+@@ -13,7 +12,7 @@ Props = TypeVar("Props", bound=Union[Dict[str, Any], BaseModel])
+ Geom = TypeVar("Geom", bound=Union[Geometry, GeometryCollection])
+ 
+ 
+-class Feature(GenericModel, Generic[Geom, Props], GeoInterfaceMixin):
++class Feature(BaseModel, Generic[Geom, Props], GeoInterfaceMixin):
+     """Feature Model"""
+ 
+     type: Literal["Feature"]
+@@ -33,7 +32,7 @@ class Feature(GenericModel, Generic[Geom, Props], GeoInterfaceMixin):
+         return geometry
+ 
+ 
+-class FeatureCollection(GenericModel, Generic[Geom, Props], GeoInterfaceMixin):
++class FeatureCollection(BaseModel, Generic[Geom, Props], GeoInterfaceMixin):
+     """FeatureCollection Model"""
+ 
+     type: Literal["FeatureCollection"]

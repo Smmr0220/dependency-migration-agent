@@ -102,7 +102,7 @@ def test_public_api_exports():
     assert Agent is not None
     assert LLM is not None
     assert Config is not None
-    assert len(ALL_TOOLS) == 8
+    assert len(ALL_TOOLS) == 9
 
 
 def test_config_from_env(monkeypatch):
@@ -570,6 +570,20 @@ class TestLLMParamFallback:
         assert retry_kwargs["max_completion_tokens"] == 1024
         assert "max_tokens" not in retry_kwargs
 
+    def test_thinking_budget_is_sent_with_model_options_and_reports_reasoning_usage(self):
+        from types import SimpleNamespace
+
+        llm = self._make_llm()
+        llm.extra["extra_body"] = {"top_k": 40}
+        usage = SimpleNamespace(prompt_tokens=20, completion_tokens=8, completion_tokens_details=SimpleNamespace(reasoning_tokens=3))
+        create = llm.client.chat.completions.create
+        create.side_effect = [[*self._stream(), SimpleNamespace(usage=usage, choices=[])], self._stream()]
+        messages = [{"role": "user", "content": "Choose a tool"}]
+        bounded = llm.chat(messages, thinking_token_budget=512)
+        ordinary = llm.chat(messages)
+        assert bounded.reasoning_tokens == 3 and ordinary.reasoning_tokens is None
+        assert [call.kwargs["extra_body"] for call in create.call_args_list] == [{"top_k": 40, "thinking_token_budget": 512}, {"top_k": 40}]
+
     @pytest.mark.parametrize("message", [
         "Unsupported value: 'temperature' does not support 0.7 with this model.",
         "invalid temperature: only 1 is allowed for this model",
@@ -703,6 +717,18 @@ class TestReasoningPassthrough:
         llm.client.chat.completions.create.return_value = self._stream()
         result = llm.chat(messages=[{"role": "user", "content": "hi"}])
         assert result.content == "answer"
+        assert result.finish_reason is None
+
+    def test_length_reason_survives_the_usage_only_stream_trailer(self):
+        from types import SimpleNamespace
+
+        llm = self._make_llm()
+        chunk = SimpleNamespace(choices=[SimpleNamespace(finish_reason="length")])
+        trailer = SimpleNamespace(choices=[], usage=SimpleNamespace(prompt_tokens=100, completion_tokens=33))
+        llm.client.chat.completions.create.return_value = [chunk, trailer]
+        result = llm.chat(messages=[{"role": "user", "content": "hi"}])
+        assert (result.finish_reason, result.completion_tokens, result.tool_calls) == ("length", 33, [])
+        assert "finish_reason" not in result.message
 
     def test_openrouter_reasoning_field_also_forwarded(self):
         # aggregators normalize the chain-of-thought onto delta.reasoning

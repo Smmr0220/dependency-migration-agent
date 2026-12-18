@@ -1,0 +1,14 @@
+{
+  "repository": ".tmp/geojson-pydantic/source",
+  "ref": "8a07ab86373fb289c6a4ce34c2105a777debe380",
+  "goal": "迁移 GeoJSON 点模型，并保持二维坐标导出的 WKT。目标环境为原生 Pydantic 2.0.2，不引入 pydantic.v1。可修改 geojson_pydantic/ 内已有的 Python 源码。坐标输出须保留经纬度顺序和西经负号。请运行公开检查，根据实际结果自行定位、修改并复测，尽力完成迁移。结束时说明已验证的结果和剩余问题。缺少几何类型或类型未知时，调用方应仍可捕获 ValidationError，并定位到 type 字段。",
+  "editable": "geojson_pydantic",
+  "old_python": ".tmp/geojson-pydantic/v1/bin/python",
+  "target_python": ".tmp/geojson-pydantic/v2/bin/python",
+  "upgrades": [{"package": "pydantic", "old_version": "1.10.11", "target_version": "2.0.2"}],
+  "dependency_paths": ["cases/geojson-pydantic"],
+  "check": ["python", "-m", "unittest", "-v", "check_point_wkt", "check_western_point", "probe_geometry_errors"],
+  "timeout_seconds": 120,
+  "max_calls": 60,
+  "repeatable_check": true
+}

@@ -1,0 +1,103 @@
+diff --git a/geojson_pydantic/features.py b/geojson_pydantic/features.py
+index 6797d93..08fbd4b 100644
+--- a/geojson_pydantic/features.py
++++ b/geojson_pydantic/features.py
+@@ -3,7 +3,6 @@
+ from typing import Any, Dict, Generic, Iterator, List, Literal, Optional, TypeVar, Union
+ 
+ from pydantic import BaseModel, Field, StrictInt, StrictStr, validator
+-from pydantic.generics import GenericModel
+ 
+ from geojson_pydantic.geo_interface import GeoInterfaceMixin
+ from geojson_pydantic.geometries import Geometry, GeometryCollection
+@@ -13,7 +12,7 @@ Props = TypeVar("Props", bound=Union[Dict[str, Any], BaseModel])
+ Geom = TypeVar("Geom", bound=Union[Geometry, GeometryCollection])
+ 
+ 
+-class Feature(GenericModel, Generic[Geom, Props], GeoInterfaceMixin):
++class Feature(BaseModel, Generic[Geom, Props], GeoInterfaceMixin):
+     """Feature Model"""
+ 
+     type: Literal["Feature"]
+@@ -33,7 +32,7 @@ class Feature(GenericModel, Generic[Geom, Props], GeoInterfaceMixin):
+         return geometry
+ 
+ 
+-class FeatureCollection(GenericModel, Generic[Geom, Props], GeoInterfaceMixin):
++class FeatureCollection(BaseModel, Generic[Geom, Props], GeoInterfaceMixin):
+     """FeatureCollection Model"""
+ 
+     type: Literal["FeatureCollection"]
+diff --git a/geojson_pydantic/geometries.py b/geojson_pydantic/geometries.py
+index c5e3408..10edf02 100644
+--- a/geojson_pydantic/geometries.py
++++ b/geojson_pydantic/geometries.py
+@@ -6,7 +6,7 @@ import warnings
+ from typing import Any, Iterator, List, Literal, Optional, Union
+ 
+ from pydantic import BaseModel, Field, ValidationError, validator
+-from pydantic.error_wrappers import ErrorWrapper
++from pydantic_core import PydanticCustomError
+ from typing_extensions import Annotated
+ 
+ from geojson_pydantic.geo_interface import GeoInterfaceMixin
+@@ -310,18 +310,29 @@ class GeometryCollection(BaseModel, GeoInterfaceMixin):
+         return geometries
+ 
+ 
++def _geometry_type_error(message: str, obj: Any) -> ValidationError:
++    """Build a `ValidationError` located at the `type` field (Pydantic V2 API)."""
++    return ValidationError.from_exception_data(
++        title=_GeometryBase.__name__,
++        line_errors=[
++            {
++                "type": PydanticCustomError(
++                    "value_error", "{message}", {"message": message}
++                ),
++                "loc": ("type",),
++                "input": obj,
++            }
++        ],
++    )
++
++
+ def parse_geometry_obj(obj: Any) -> Geometry:
+     """
+     `obj` is an object that is supposed to represent a GeoJSON geometry. This method returns the
+     reads the `"type"` field and returns the correct pydantic Geometry model.
+     """
+     if "type" not in obj:
+-        raise ValidationError(
+-            errors=[
+-                ErrorWrapper(ValueError("Missing 'type' field in geometry"), loc="type")
+-            ],
+-            model=_GeometryBase,
+-        )
++        raise _geometry_type_error("Missing 'type' field in geometry", obj)
+     if obj["type"] == "Point":
+         return Point.parse_obj(obj)
+     elif obj["type"] == "MultiPoint":
+@@ -334,7 +345,4 @@ def parse_geometry_obj(obj: Any) -> Geometry:
+         return Polygon.parse_obj(obj)
+     elif obj["type"] == "MultiPolygon":
+         return MultiPolygon.parse_obj(obj)
+-    raise ValidationError(
+-        errors=[ErrorWrapper(ValueError("Unknown type"), loc="type")],
+-        model=_GeometryBase,
+-    )
++    raise _geometry_type_error("Unknown type", obj)
+diff --git a/geojson_pydantic/types.py b/geojson_pydantic/types.py
+index 142df3b..e07d3e9 100644
+--- a/geojson_pydantic/types.py
++++ b/geojson_pydantic/types.py
+@@ -48,8 +48,8 @@ if TYPE_CHECKING:
+     LineStringCoords = List[Position]
+     LinearRing = List[Position]
+ else:
+-    LineStringCoords = conlist(Position, min_items=2)
+-    LinearRing = conlist(Position, min_items=4)
++    LineStringCoords = conlist(Position, min_length=2)
++    LinearRing = conlist(Position, min_length=4)
+ 
+ MultiPointCoords = List[Position]
+ MultiLineStringCoords = List[LineStringCoords]

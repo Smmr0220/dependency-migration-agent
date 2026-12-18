@@ -1,0 +1,2742 @@
+{
+  "summary": {
+    "repositories": 100,
+    "paired_graded": 100,
+    "environment": {
+      "confirmed": 95,
+      "reference_count_mismatch": 5
+    },
+    "groups": {
+      "generic": {
+        "graded_attempts": 100,
+        "with_model_response": 99,
+        "strict_passed": 70,
+        "script_passed": 70,
+        "requests": 2894,
+        "stops": {
+          "model_final": 56,
+          "error": 9,
+          "wall_limit": 31,
+          "call_limit": 2,
+          "interrupted": 2
+        }
+      },
+      "migration": {
+        "graded_attempts": 100,
+        "with_model_response": 99,
+        "strict_passed": 77,
+        "script_passed": 77,
+        "requests": 748,
+        "stops": {
+          "checks_passed": 76,
+          "no_new_evidence": 10,
+          "wall_limit": 12,
+          "interrupted": 1,
+          "check_error": 1
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "tm-001",
+      "repo": "brmc/shortbus",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "model_final",
+          "requests": 44,
+          "seconds": 950.884,
+          "responses": 44,
+          "prompt_tokens": 380390,
+          "completion_tokens": 9188
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 169.274,
+          "responses": 3,
+          "prompt_tokens": 15659,
+          "completion_tokens": 1519
+        }
+      }
+    },
+    {
+      "id": "tm-002",
+      "repo": "jakemcaferty/insurapy",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 7,
+          "seconds": 169.073,
+          "responses": 7,
+          "prompt_tokens": 29467,
+          "completion_tokens": 1604
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 2,
+          "seconds": 71.126,
+          "responses": 2,
+          "prompt_tokens": 4416,
+          "completion_tokens": 402
+        }
+      }
+    },
+    {
+      "id": "tm-003",
+      "repo": "EBISPOT/gwas-sumstats-validator",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "error",
+          "requests": 3,
+          "seconds": 14.896,
+          "responses": 1,
+          "prompt_tokens": 10154,
+          "completion_tokens": 73
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 6,
+          "seconds": 314.763,
+          "responses": 6,
+          "prompt_tokens": 46283,
+          "completion_tokens": 2525
+        }
+      }
+    },
+    {
+      "id": "tm-004",
+      "repo": "Shokr/orderingSystem",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 52,
+          "seconds": 1624.387,
+          "responses": 52,
+          "prompt_tokens": 431759,
+          "completion_tokens": 15069
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 7,
+          "seconds": 225.363,
+          "responses": 7,
+          "prompt_tokens": 46469,
+          "completion_tokens": 1817
+        }
+      }
+    },
+    {
+      "id": "tm-005",
+      "repo": "Arkenan/fiuba_opiniones_de_curso",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 14,
+          "seconds": 369.98,
+          "responses": 14,
+          "prompt_tokens": 106099,
+          "completion_tokens": 3326
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 8,
+          "seconds": 367.245,
+          "responses": 8,
+          "prompt_tokens": 28150,
+          "completion_tokens": 2856
+        }
+      }
+    },
+    {
+      "id": "tm-006",
+      "repo": "ljvmiranda921/pyswarms",
+      "environment": "reference_count_mismatch",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "error",
+          "requests": 2,
+          "seconds": 210.644,
+          "responses": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 17,
+          "seconds": 771.288,
+          "responses": 17,
+          "prompt_tokens": 188890,
+          "completion_tokens": 4879
+        }
+      }
+    },
+    {
+      "id": "tm-007",
+      "repo": "RavenKyu/PyExcel2Json",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 17,
+          "seconds": 464.745,
+          "responses": 17,
+          "prompt_tokens": 121795,
+          "completion_tokens": 4348
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 2,
+          "seconds": 105.882,
+          "responses": 2,
+          "prompt_tokens": 5708,
+          "completion_tokens": 953
+        }
+      }
+    },
+    {
+      "id": "tm-008",
+      "repo": "dakrauth/django-swingtime",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "error",
+          "requests": 3,
+          "seconds": 21.72,
+          "responses": 1,
+          "prompt_tokens": 12642,
+          "completion_tokens": 91
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 24,
+          "seconds": 1800.009,
+          "responses": 23,
+          "prompt_tokens": 238773,
+          "completion_tokens": 16477
+        }
+      }
+    },
+    {
+      "id": "tm-009",
+      "repo": "ebi-ait/json-converter",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 6,
+          "seconds": 166.599,
+          "responses": 6,
+          "prompt_tokens": 30020,
+          "completion_tokens": 1601
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 136.44,
+          "responses": 4,
+          "prompt_tokens": 11435,
+          "completion_tokens": 936
+        }
+      }
+    },
+    {
+      "id": "tm-010",
+      "repo": "internap/python-config-probe",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 20,
+          "seconds": 420.168,
+          "responses": 20,
+          "prompt_tokens": 135199,
+          "completion_tokens": 4118
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 7,
+          "seconds": 387.341,
+          "responses": 7,
+          "prompt_tokens": 23768,
+          "completion_tokens": 3780
+        }
+      }
+    },
+    {
+      "id": "tm-011",
+      "repo": "mp4096/blockschaltbilder",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 34,
+          "seconds": 763.668,
+          "responses": 34,
+          "prompt_tokens": 245527,
+          "completion_tokens": 7362
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 5,
+          "seconds": 169.95,
+          "responses": 5,
+          "prompt_tokens": 12906,
+          "completion_tokens": 1378
+        }
+      }
+    },
+    {
+      "id": "tm-012",
+      "repo": "FabienArcellier/spike-ariadne",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 20,
+          "seconds": 1800.009,
+          "responses": 19,
+          "prompt_tokens": 123248,
+          "completion_tokens": 16625
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 15,
+          "seconds": 1800.008,
+          "responses": 14,
+          "prompt_tokens": 60817,
+          "completion_tokens": 16722
+        }
+      }
+    },
+    {
+      "id": "tm-013",
+      "repo": "erperreault/18xxgamesbot",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 19,
+          "seconds": 447.533,
+          "responses": 19,
+          "prompt_tokens": 147052,
+          "completion_tokens": 3983
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 149.773,
+          "responses": 3,
+          "prompt_tokens": 14503,
+          "completion_tokens": 1263
+        }
+      }
+    },
+    {
+      "id": "tm-014",
+      "repo": "byt3-m3/connector",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 31,
+          "seconds": 1800.01,
+          "responses": 30,
+          "prompt_tokens": 237224,
+          "completion_tokens": 17333
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 12,
+          "seconds": 1800.007,
+          "responses": 11,
+          "prompt_tokens": 90298,
+          "completion_tokens": 17170
+        }
+      }
+    },
+    {
+      "id": "tm-015",
+      "repo": "arthurcgusmao/py-mcc-f1",
+      "environment": "reference_count_mismatch",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 41,
+          "seconds": 1800.01,
+          "responses": 40,
+          "prompt_tokens": 327174,
+          "completion_tokens": 17131
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 9,
+          "seconds": 810.468,
+          "responses": 9,
+          "prompt_tokens": 60229,
+          "completion_tokens": 7852
+        }
+      }
+    },
+    {
+      "id": "tm-016",
+      "repo": "compas-rrc/compas_rrc",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 53,
+          "seconds": 1541.362,
+          "responses": 53,
+          "prompt_tokens": 415838,
+          "completion_tokens": 15578
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 10,
+          "seconds": 837.751,
+          "responses": 10,
+          "prompt_tokens": 78991,
+          "completion_tokens": 8225
+        }
+      }
+    },
+    {
+      "id": "tm-017",
+      "repo": "dan-stone/canal",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 33,
+          "seconds": 1388.815,
+          "responses": 33,
+          "prompt_tokens": 259238,
+          "completion_tokens": 13894
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 2,
+          "seconds": 168.742,
+          "responses": 2,
+          "prompt_tokens": 4381,
+          "completion_tokens": 1565
+        }
+      }
+    },
+    {
+      "id": "tm-018",
+      "repo": "mixkorshun/django-antispam",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 32,
+          "seconds": 745.739,
+          "responses": 32,
+          "prompt_tokens": 235069,
+          "completion_tokens": 7330
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 5,
+          "seconds": 148.322,
+          "responses": 5,
+          "prompt_tokens": 14328,
+          "completion_tokens": 1441
+        }
+      }
+    },
+    {
+      "id": "tm-019",
+      "repo": "microparts/configuration-python",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 23,
+          "seconds": 632.127,
+          "responses": 23,
+          "prompt_tokens": 137469,
+          "completion_tokens": 6153
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 172.69,
+          "responses": 3,
+          "prompt_tokens": 9435,
+          "completion_tokens": 1688
+        }
+      }
+    },
+    {
+      "id": "tm-020",
+      "repo": "lopezm1/python-clean-architecture",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 25,
+          "seconds": 535.303,
+          "responses": 25,
+          "prompt_tokens": 185994,
+          "completion_tokens": 5194
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 88.911,
+          "responses": 3,
+          "prompt_tokens": 13790,
+          "completion_tokens": 817
+        }
+      }
+    },
+    {
+      "id": "tm-021",
+      "repo": "rimek/fatek-fbs-lib",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 24,
+          "seconds": 1800.007,
+          "responses": 23,
+          "prompt_tokens": 197662,
+          "completion_tokens": 17645
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 9,
+          "seconds": 1075.471,
+          "responses": 9,
+          "prompt_tokens": 42306,
+          "completion_tokens": 10567
+        }
+      }
+    },
+    {
+      "id": "tm-022",
+      "repo": "behance/chamberlain",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "call_limit",
+          "requests": 60,
+          "seconds": 1700.862,
+          "responses": 60,
+          "prompt_tokens": 461676,
+          "completion_tokens": 16995
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 11,
+          "seconds": 1232.304,
+          "responses": 11,
+          "prompt_tokens": 50547,
+          "completion_tokens": 12156
+        }
+      }
+    },
+    {
+      "id": "tm-023",
+      "repo": "alexdaniel654/Segmentation_Metrics",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 60,
+          "seconds": 1800.009,
+          "responses": 59,
+          "prompt_tokens": 406480,
+          "completion_tokens": 16719
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 6,
+          "seconds": 727.024,
+          "responses": 6,
+          "prompt_tokens": 49076,
+          "completion_tokens": 6673
+        }
+      }
+    },
+    {
+      "id": "tm-024",
+      "repo": "NickWedzinga/BlekingePoGO",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 45,
+          "seconds": 1800.014,
+          "responses": 44,
+          "prompt_tokens": 401592,
+          "completion_tokens": 17529
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 10,
+          "seconds": 1083.481,
+          "responses": 10,
+          "prompt_tokens": 90609,
+          "completion_tokens": 10523
+        }
+      }
+    },
+    {
+      "id": "tm-025",
+      "repo": "n8henrie/eyeflask",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 37,
+          "seconds": 1800.011,
+          "responses": 36,
+          "prompt_tokens": 279034,
+          "completion_tokens": 16777
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 8,
+          "seconds": 371.202,
+          "responses": 8,
+          "prompt_tokens": 53279,
+          "completion_tokens": 3294
+        }
+      }
+    },
+    {
+      "id": "tm-026",
+      "repo": "miracle2k/k8s-snapshots",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 29,
+          "seconds": 1800.009,
+          "responses": 28,
+          "prompt_tokens": 223590,
+          "completion_tokens": 17684
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 6,
+          "seconds": 293.122,
+          "responses": 6,
+          "prompt_tokens": 30546,
+          "completion_tokens": 2674
+        }
+      }
+    },
+    {
+      "id": "tm-027",
+      "repo": "lucasmaystre/choix",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 28,
+          "seconds": 940.457,
+          "responses": 28,
+          "prompt_tokens": 218610,
+          "completion_tokens": 9203
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 76.6,
+          "responses": 3,
+          "prompt_tokens": 8399,
+          "completion_tokens": 600
+        }
+      }
+    },
+    {
+      "id": "tm-028",
+      "repo": "cynepton/deploy-flask-app-to-eks",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 11,
+          "seconds": 454.968,
+          "responses": 11,
+          "prompt_tokens": 70177,
+          "completion_tokens": 4473
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 152.142,
+          "responses": 3,
+          "prompt_tokens": 11149,
+          "completion_tokens": 1469
+        }
+      }
+    },
+    {
+      "id": "tm-029",
+      "repo": "hauser-group/pyQChem",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 36,
+          "seconds": 1100.885,
+          "responses": 36,
+          "prompt_tokens": 260047,
+          "completion_tokens": 10801
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 24,
+          "seconds": 1764.37,
+          "responses": 24,
+          "prompt_tokens": 221999,
+          "completion_tokens": 16993
+        }
+      }
+    },
+    {
+      "id": "tm-030",
+      "repo": "ralphje/signify",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 16,
+          "seconds": 1800.008,
+          "responses": 15,
+          "prompt_tokens": 140295,
+          "completion_tokens": 17687
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 187.81,
+          "responses": 3,
+          "prompt_tokens": 9878,
+          "completion_tokens": 1692
+        }
+      }
+    },
+    {
+      "id": "tm-031",
+      "repo": "cisagov/cyhy-api",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 39,
+          "seconds": 1800.015,
+          "responses": 38,
+          "prompt_tokens": 292297,
+          "completion_tokens": 17247
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 18,
+          "seconds": 1800.011,
+          "responses": 17,
+          "prompt_tokens": 105750,
+          "completion_tokens": 15830
+        }
+      }
+    },
+    {
+      "id": "tm-032",
+      "repo": "italomaia/flask-rev",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "model_final",
+          "requests": 14,
+          "seconds": 1008.413,
+          "responses": 14,
+          "prompt_tokens": 73334,
+          "completion_tokens": 10224
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 117.144,
+          "responses": 4,
+          "prompt_tokens": 11712,
+          "completion_tokens": 895
+        }
+      }
+    },
+    {
+      "id": "tm-033",
+      "repo": "MycroftAI/mycroft-messagebus-client",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 24,
+          "seconds": 1800.007,
+          "responses": 23,
+          "prompt_tokens": 165767,
+          "completion_tokens": 15892
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 5,
+          "seconds": 262.964,
+          "responses": 5,
+          "prompt_tokens": 16226,
+          "completion_tokens": 2618
+        }
+      }
+    },
+    {
+      "id": "tm-034",
+      "repo": "marshmallow-code/django-rest-marshmallow",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 21,
+          "seconds": 906.661,
+          "responses": 21,
+          "prompt_tokens": 136291,
+          "completion_tokens": 9032
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 13,
+          "seconds": 1800.008,
+          "responses": 12,
+          "prompt_tokens": 50203,
+          "completion_tokens": 17609
+        }
+      }
+    },
+    {
+      "id": "tm-035",
+      "repo": "home-assistant-libs/pytradfri",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 44,
+          "seconds": 1800.01,
+          "responses": 43,
+          "prompt_tokens": 370948,
+          "completion_tokens": 16543
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 9,
+          "seconds": 575.789,
+          "responses": 9,
+          "prompt_tokens": 78231,
+          "completion_tokens": 5534
+        }
+      }
+    },
+    {
+      "id": "tm-036",
+      "repo": "lawlesst/vivo-rdflib-sparqlstore",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "model_final",
+          "requests": 17,
+          "seconds": 1594.156,
+          "responses": 17,
+          "prompt_tokens": 111428,
+          "completion_tokens": 15461
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 12,
+          "seconds": 1800.008,
+          "responses": 11,
+          "prompt_tokens": 50594,
+          "completion_tokens": 15808
+        }
+      }
+    },
+    {
+      "id": "tm-037",
+      "repo": "dlebech/lyrics-generator",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 18,
+          "seconds": 496.231,
+          "responses": 18,
+          "prompt_tokens": 150060,
+          "completion_tokens": 4339
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 6,
+          "seconds": 249.47,
+          "responses": 6,
+          "prompt_tokens": 30288,
+          "completion_tokens": 1901
+        }
+      }
+    },
+    {
+      "id": "tm-038",
+      "repo": "manicmaniac/sqlalchemy-repr",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "model_final",
+          "requests": 7,
+          "seconds": 857.526,
+          "responses": 7,
+          "prompt_tokens": 32856,
+          "completion_tokens": 8591
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 37,
+          "seconds": 1800.007,
+          "responses": 36,
+          "prompt_tokens": 107467,
+          "completion_tokens": 18202
+        }
+      }
+    },
+    {
+      "id": "tm-039",
+      "repo": "passaH2O/dorado",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 30,
+          "seconds": 935.792,
+          "responses": 30,
+          "prompt_tokens": 224833,
+          "completion_tokens": 9070
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 222.648,
+          "responses": 4,
+          "prompt_tokens": 16690,
+          "completion_tokens": 1895
+        }
+      }
+    },
+    {
+      "id": "tm-040",
+      "repo": "lccruz/helloflask",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 25,
+          "seconds": 1383.543,
+          "responses": 25,
+          "prompt_tokens": 216847,
+          "completion_tokens": 14287
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 8,
+          "seconds": 797.06,
+          "responses": 8,
+          "prompt_tokens": 25301,
+          "completion_tokens": 8036
+        }
+      }
+    },
+    {
+      "id": "tm-041",
+      "repo": "mirandrom/PyS2",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 56,
+          "seconds": 1800.013,
+          "responses": 55,
+          "prompt_tokens": 520156,
+          "completion_tokens": 17121
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 7,
+          "seconds": 366.071,
+          "responses": 7,
+          "prompt_tokens": 49622,
+          "completion_tokens": 3416
+        }
+      }
+    },
+    {
+      "id": "tm-042",
+      "repo": "pyropy/exceliser",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 16,
+          "seconds": 230.856,
+          "responses": 16,
+          "prompt_tokens": 103573,
+          "completion_tokens": 2203
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 108.521,
+          "responses": 4,
+          "prompt_tokens": 13829,
+          "completion_tokens": 1033
+        }
+      }
+    },
+    {
+      "id": "tm-043",
+      "repo": "Ali-aqrabawi/piat",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 35,
+          "seconds": 1800.01,
+          "responses": 34,
+          "prompt_tokens": 301943,
+          "completion_tokens": 17994
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 6,
+          "seconds": 737.045,
+          "responses": 6,
+          "prompt_tokens": 23577,
+          "completion_tokens": 7366
+        }
+      }
+    },
+    {
+      "id": "tm-044",
+      "repo": "mscroggs/CEEFAX",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 26,
+          "seconds": 789.02,
+          "responses": 26,
+          "prompt_tokens": 190395,
+          "completion_tokens": 7870
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 97.192,
+          "responses": 4,
+          "prompt_tokens": 13823,
+          "completion_tokens": 945
+        }
+      }
+    },
+    {
+      "id": "tm-045",
+      "repo": "sfneal/PillowImage",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 59,
+          "seconds": 1800.007,
+          "responses": 58,
+          "prompt_tokens": 537580,
+          "completion_tokens": 16782
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 8,
+          "seconds": 480.043,
+          "responses": 8,
+          "prompt_tokens": 30052,
+          "completion_tokens": 4258
+        }
+      }
+    },
+    {
+      "id": "tm-046",
+      "repo": "ovh/interpretability-engine",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 40,
+          "seconds": 1800.007,
+          "responses": 39,
+          "prompt_tokens": 307228,
+          "completion_tokens": 18082
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 7,
+          "seconds": 555.917,
+          "responses": 7,
+          "prompt_tokens": 31206,
+          "completion_tokens": 5521
+        }
+      }
+    },
+    {
+      "id": "tm-047",
+      "repo": "n8henrie/icw",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 53,
+          "seconds": 1800.009,
+          "responses": 52,
+          "prompt_tokens": 462395,
+          "completion_tokens": 17439
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 6,
+          "seconds": 327.314,
+          "responses": 6,
+          "prompt_tokens": 38208,
+          "completion_tokens": 3218
+        }
+      }
+    },
+    {
+      "id": "tm-048",
+      "repo": "exleym/Flask-Filter",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 35,
+          "seconds": 926.082,
+          "responses": 35,
+          "prompt_tokens": 287995,
+          "completion_tokens": 8985
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 6,
+          "seconds": 304.856,
+          "responses": 6,
+          "prompt_tokens": 32264,
+          "completion_tokens": 2928
+        }
+      }
+    },
+    {
+      "id": "tm-049",
+      "repo": "bguedj/pyrotor",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 23,
+          "seconds": 639.592,
+          "responses": 23,
+          "prompt_tokens": 179373,
+          "completion_tokens": 6021
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 9,
+          "seconds": 436.292,
+          "responses": 9,
+          "prompt_tokens": 46809,
+          "completion_tokens": 3996
+        }
+      }
+    },
+    {
+      "id": "tm-050",
+      "repo": "YavorPaunov/deepstreampy",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 33,
+          "seconds": 1616.002,
+          "responses": 33,
+          "prompt_tokens": 224010,
+          "completion_tokens": 16107
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 101.305,
+          "responses": 3,
+          "prompt_tokens": 16612,
+          "completion_tokens": 850
+        }
+      }
+    },
+    {
+      "id": "tm-051",
+      "repo": "polyatail/aiosocketpool",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 41,
+          "seconds": 1265.265,
+          "responses": 41,
+          "prompt_tokens": 376288,
+          "completion_tokens": 12235
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 14,
+          "seconds": 1800.01,
+          "responses": 13,
+          "prompt_tokens": 91357,
+          "completion_tokens": 15835
+        }
+      }
+    },
+    {
+      "id": "tm-052",
+      "repo": "Kyligence/kylinpy",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 46,
+          "seconds": 1800.01,
+          "responses": 45,
+          "prompt_tokens": 380438,
+          "completion_tokens": 18032
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 10,
+          "seconds": 841.037,
+          "responses": 10,
+          "prompt_tokens": 65081,
+          "completion_tokens": 7937
+        }
+      }
+    },
+    {
+      "id": "tm-053",
+      "repo": "ricco386/django-faktura",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 32,
+          "seconds": 883.787,
+          "responses": 32,
+          "prompt_tokens": 259705,
+          "completion_tokens": 8666
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 6,
+          "seconds": 164.505,
+          "responses": 6,
+          "prompt_tokens": 27939,
+          "completion_tokens": 1405
+        }
+      }
+    },
+    {
+      "id": "tm-054",
+      "repo": "alliefitter/iterable_collections",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "error",
+          "requests": 3,
+          "seconds": 11.593,
+          "responses": 1,
+          "prompt_tokens": 10374,
+          "completion_tokens": 71
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 7,
+          "seconds": 251.234,
+          "responses": 7,
+          "prompt_tokens": 36551,
+          "completion_tokens": 2397
+        }
+      }
+    },
+    {
+      "id": "tm-055",
+      "repo": "ownaginatious/mixpanel-jql",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 33,
+          "seconds": 723.145,
+          "responses": 33,
+          "prompt_tokens": 259968,
+          "completion_tokens": 7064
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 171.286,
+          "responses": 3,
+          "prompt_tokens": 12081,
+          "completion_tokens": 1654
+        }
+      }
+    },
+    {
+      "id": "tm-056",
+      "repo": "jatinchowdhury18/audio_dspy",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 18,
+          "seconds": 1800.008,
+          "responses": 17,
+          "prompt_tokens": 155275,
+          "completion_tokens": 10956
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 516.651,
+          "responses": 3,
+          "prompt_tokens": 10712,
+          "completion_tokens": 2500
+        }
+      }
+    },
+    {
+      "id": "tm-057",
+      "repo": "RatJuggler/guinea-bot",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "model_final",
+          "requests": 15,
+          "seconds": 1376.161,
+          "responses": 15,
+          "prompt_tokens": 132991,
+          "completion_tokens": 13665
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 15,
+          "seconds": 1800.008,
+          "responses": 14,
+          "prompt_tokens": 80447,
+          "completion_tokens": 15709
+        }
+      }
+    },
+    {
+      "id": "tm-058",
+      "repo": "CyberZHG/keras-adaptive-softmax",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "error",
+          "requests": 38,
+          "seconds": 1484.395,
+          "responses": 36,
+          "prompt_tokens": 247853,
+          "completion_tokens": 14143
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 14,
+          "seconds": 980.052,
+          "responses": 14,
+          "prompt_tokens": 139991,
+          "completion_tokens": 9217
+        }
+      }
+    },
+    {
+      "id": "tm-059",
+      "repo": "gwaramadze/falguard",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 8,
+          "seconds": 244.514,
+          "responses": 8,
+          "prompt_tokens": 55524,
+          "completion_tokens": 2279
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 128.664,
+          "responses": 3,
+          "prompt_tokens": 10042,
+          "completion_tokens": 1207
+        }
+      }
+    },
+    {
+      "id": "tm-060",
+      "repo": "openstack/swift-bench",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 39,
+          "seconds": 1157.686,
+          "responses": 39,
+          "prompt_tokens": 323978,
+          "completion_tokens": 11868
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 2,
+          "seconds": 55.639,
+          "responses": 2,
+          "prompt_tokens": 6281,
+          "completion_tokens": 509
+        }
+      }
+    },
+    {
+      "id": "tm-061",
+      "repo": "JWock82/PyNite",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "error",
+          "requests": 3,
+          "seconds": 129.401,
+          "responses": 1,
+          "prompt_tokens": 12727,
+          "completion_tokens": 118
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 15,
+          "seconds": 1800.016,
+          "responses": 15,
+          "prompt_tokens": 108192,
+          "completion_tokens": 15022
+        }
+      }
+    },
+    {
+      "id": "tm-062",
+      "repo": "jhags/routely",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 41,
+          "seconds": 1103.586,
+          "responses": 41,
+          "prompt_tokens": 243689,
+          "completion_tokens": 10330
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 145.669,
+          "responses": 3,
+          "prompt_tokens": 16209,
+          "completion_tokens": 1352
+        }
+      }
+    },
+    {
+      "id": "tm-063",
+      "repo": "connorworley/jsonschema-typed",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 30,
+          "seconds": 1800.007,
+          "responses": 29,
+          "prompt_tokens": 212568,
+          "completion_tokens": 15551
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 10,
+          "seconds": 1224.238,
+          "responses": 10,
+          "prompt_tokens": 99122,
+          "completion_tokens": 12000
+        }
+      }
+    },
+    {
+      "id": "tm-064",
+      "repo": "bovee/Aston",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 19,
+          "seconds": 484.915,
+          "responses": 19,
+          "prompt_tokens": 131253,
+          "completion_tokens": 4708
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 140.238,
+          "responses": 3,
+          "prompt_tokens": 12756,
+          "completion_tokens": 1336
+        }
+      }
+    },
+    {
+      "id": "tm-065",
+      "repo": "lockepatton/sonipy",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 29,
+          "seconds": 611.708,
+          "responses": 29,
+          "prompt_tokens": 247190,
+          "completion_tokens": 5741
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 119.667,
+          "responses": 3,
+          "prompt_tokens": 9172,
+          "completion_tokens": 624
+        }
+      }
+    },
+    {
+      "id": "tm-066",
+      "repo": "LedgerHQ/marshmallow_dataclass",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 49,
+          "seconds": 1800.009,
+          "responses": 48,
+          "prompt_tokens": 425947,
+          "completion_tokens": 16927
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 15,
+          "seconds": 1800.012,
+          "responses": 14,
+          "prompt_tokens": 114518,
+          "completion_tokens": 17386
+        }
+      }
+    },
+    {
+      "id": "tm-067",
+      "repo": "bst-mug/acres",
+      "environment": "reference_count_mismatch",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "error",
+          "requests": 3,
+          "seconds": 24.978,
+          "responses": 1,
+          "prompt_tokens": 15701,
+          "completion_tokens": 129
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 10,
+          "seconds": 653.904,
+          "responses": 10,
+          "prompt_tokens": 50789,
+          "completion_tokens": 5727
+        }
+      }
+    },
+    {
+      "id": "tm-068",
+      "repo": "lookandhate/Bugtracker",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 51,
+          "seconds": 1800.011,
+          "responses": 50,
+          "prompt_tokens": 397312,
+          "completion_tokens": 15914
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 15,
+          "seconds": 1800.008,
+          "responses": 14,
+          "prompt_tokens": 117372,
+          "completion_tokens": 16712
+        }
+      }
+    },
+    {
+      "id": "tm-069",
+      "repo": "senaps/chosnale",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 36,
+          "seconds": 1266.344,
+          "responses": 36,
+          "prompt_tokens": 272237,
+          "completion_tokens": 12378
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 168.501,
+          "responses": 3,
+          "prompt_tokens": 13579,
+          "completion_tokens": 1485
+        }
+      }
+    },
+    {
+      "id": "tm-070",
+      "repo": "redvox/Eliza",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 18,
+          "seconds": 565.812,
+          "responses": 18,
+          "prompt_tokens": 130610,
+          "completion_tokens": 5656
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 5,
+          "seconds": 675.192,
+          "responses": 5,
+          "prompt_tokens": 21898,
+          "completion_tokens": 6784
+        }
+      }
+    },
+    {
+      "id": "tm-071",
+      "repo": "bmat/rice",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 15,
+          "seconds": 698.609,
+          "responses": 15,
+          "prompt_tokens": 90888,
+          "completion_tokens": 6935
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 6,
+          "seconds": 263.224,
+          "responses": 6,
+          "prompt_tokens": 22056,
+          "completion_tokens": 2581
+        }
+      }
+    },
+    {
+      "id": "tm-072",
+      "repo": "emissions-api/sentinel5algorithms",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "interrupted",
+          "requests": 22,
+          "seconds": null,
+          "responses": 21,
+          "prompt_tokens": 151161,
+          "completion_tokens": 6085
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 233.088,
+          "responses": 3,
+          "prompt_tokens": 10502,
+          "completion_tokens": 2286
+        }
+      }
+    },
+    {
+      "id": "tm-073",
+      "repo": "angulito/the-real-devops-challenge",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 16,
+          "seconds": 494.037,
+          "responses": 16,
+          "prompt_tokens": 105448,
+          "completion_tokens": 4834
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 12,
+          "seconds": 1773.157,
+          "responses": 12,
+          "prompt_tokens": 43382,
+          "completion_tokens": 18007
+        }
+      }
+    },
+    {
+      "id": "tm-074",
+      "repo": "aothman/hiscore",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 33,
+          "seconds": 733.405,
+          "responses": 33,
+          "prompt_tokens": 302506,
+          "completion_tokens": 6337
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 110.205,
+          "responses": 3,
+          "prompt_tokens": 10785,
+          "completion_tokens": 788
+        }
+      }
+    },
+    {
+      "id": "tm-075",
+      "repo": "serioeseGmbH/hackwork-gayson",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 13,
+          "seconds": 596.573,
+          "responses": 13,
+          "prompt_tokens": 96322,
+          "completion_tokens": 5485
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 6,
+          "seconds": 211.298,
+          "responses": 6,
+          "prompt_tokens": 26067,
+          "completion_tokens": 1937
+        }
+      }
+    },
+    {
+      "id": "tm-076",
+      "repo": "nerandell/async_retrial",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 24,
+          "seconds": 1177.749,
+          "responses": 24,
+          "prompt_tokens": 178091,
+          "completion_tokens": 10913
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 16,
+          "seconds": 1484.81,
+          "responses": 16,
+          "prompt_tokens": 58058,
+          "completion_tokens": 14093
+        }
+      }
+    },
+    {
+      "id": "tm-077",
+      "repo": "andela-sjames/timed-lru-cache",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 24,
+          "seconds": 467.182,
+          "responses": 24,
+          "prompt_tokens": 182651,
+          "completion_tokens": 3568
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 79.442,
+          "responses": 3,
+          "prompt_tokens": 14010,
+          "completion_tokens": 692
+        }
+      }
+    },
+    {
+      "id": "tm-078",
+      "repo": "exa-analytics/exa",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "error",
+          "requests": 12,
+          "seconds": 876.951,
+          "responses": 11,
+          "prompt_tokens": 89516,
+          "completion_tokens": 3895
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 121.041,
+          "responses": 3,
+          "prompt_tokens": 10449,
+          "completion_tokens": 781
+        }
+      }
+    },
+    {
+      "id": "tm-079",
+      "repo": "scrapedia/scrapy-httpcache",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "interrupted",
+          "requests": 11,
+          "seconds": null,
+          "responses": 10,
+          "prompt_tokens": 47574,
+          "completion_tokens": 3242
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "interrupted",
+          "requests": 5,
+          "seconds": null,
+          "responses": 4,
+          "prompt_tokens": 13443,
+          "completion_tokens": 2903
+        }
+      }
+    },
+    {
+      "id": "tm-080",
+      "repo": "clbarnes/h5py_like",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 48,
+          "seconds": 1800.01,
+          "responses": 47,
+          "prompt_tokens": 284075,
+          "completion_tokens": 16362
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 8,
+          "seconds": 376.479,
+          "responses": 8,
+          "prompt_tokens": 40717,
+          "completion_tokens": 3046
+        }
+      }
+    },
+    {
+      "id": "tm-081",
+      "repo": "uichathurika/laptimize",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 32,
+          "seconds": 979.447,
+          "responses": 32,
+          "prompt_tokens": 238447,
+          "completion_tokens": 9830
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 8,
+          "seconds": 870.749,
+          "responses": 8,
+          "prompt_tokens": 35019,
+          "completion_tokens": 8455
+        }
+      }
+    },
+    {
+      "id": "tm-082",
+      "repo": "fides-dev/fides",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 36,
+          "seconds": 1800.008,
+          "responses": 35,
+          "prompt_tokens": 249094,
+          "completion_tokens": 15939
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 205.411,
+          "responses": 3,
+          "prompt_tokens": 9282,
+          "completion_tokens": 783
+        }
+      }
+    },
+    {
+      "id": "tm-083",
+      "repo": "chanedwin/pydistinct",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 35,
+          "seconds": 886.743,
+          "responses": 35,
+          "prompt_tokens": 276342,
+          "completion_tokens": 7828
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 256.151,
+          "responses": 4,
+          "prompt_tokens": 15208,
+          "completion_tokens": 1534
+        }
+      }
+    },
+    {
+      "id": "tm-084",
+      "repo": "rebuy-de/ds-pub-utils",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 28,
+          "seconds": 1367.117,
+          "responses": 28,
+          "prompt_tokens": 247528,
+          "completion_tokens": 13555
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 10,
+          "seconds": 1117.829,
+          "responses": 10,
+          "prompt_tokens": 56725,
+          "completion_tokens": 10951
+        }
+      }
+    },
+    {
+      "id": "tm-085",
+      "repo": "jesseops/yact",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 21,
+          "seconds": 417.708,
+          "responses": 21,
+          "prompt_tokens": 136006,
+          "completion_tokens": 3933
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 167.305,
+          "responses": 4,
+          "prompt_tokens": 17337,
+          "completion_tokens": 1452
+        }
+      }
+    },
+    {
+      "id": "tm-086",
+      "repo": "PytLab/VASPy",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 51,
+          "seconds": 1800.007,
+          "responses": 50,
+          "prompt_tokens": 449606,
+          "completion_tokens": 17718
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 116.041,
+          "responses": 3,
+          "prompt_tokens": 12226,
+          "completion_tokens": 814
+        }
+      }
+    },
+    {
+      "id": "tm-087",
+      "repo": "uma-pi1/kge",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "call_limit",
+          "requests": 60,
+          "seconds": 1658.221,
+          "responses": 60,
+          "prompt_tokens": 505683,
+          "completion_tokens": 15587
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 6,
+          "seconds": 444.261,
+          "responses": 6,
+          "prompt_tokens": 41408,
+          "completion_tokens": 4103
+        }
+      }
+    },
+    {
+      "id": "tm-088",
+      "repo": "socialwifi/queue-messaging",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 25,
+          "seconds": 1800.013,
+          "responses": 24,
+          "prompt_tokens": 233120,
+          "completion_tokens": 16638
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "no_new_evidence",
+          "requests": 18,
+          "seconds": 1448.235,
+          "responses": 18,
+          "prompt_tokens": 173485,
+          "completion_tokens": 14102
+        }
+      }
+    },
+    {
+      "id": "tm-089",
+      "repo": "pylhc/optics_functions",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 54,
+          "seconds": 1693.969,
+          "responses": 54,
+          "prompt_tokens": 456736,
+          "completion_tokens": 16888
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 108.584,
+          "responses": 3,
+          "prompt_tokens": 9765,
+          "completion_tokens": 721
+        }
+      }
+    },
+    {
+      "id": "tm-090",
+      "repo": "Gunnstein/fatpack",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 14,
+          "seconds": 343.924,
+          "responses": 14,
+          "prompt_tokens": 98535,
+          "completion_tokens": 3363
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 5,
+          "seconds": 297.24,
+          "responses": 5,
+          "prompt_tokens": 17785,
+          "completion_tokens": 2425
+        }
+      }
+    },
+    {
+      "id": "tm-091",
+      "repo": "flatironinstitute/inferelator",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "error",
+          "requests": 3,
+          "seconds": 1218.031,
+          "responses": 1,
+          "prompt_tokens": 14612,
+          "completion_tokens": 127
+        },
+        "migration": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "check_error",
+          "requests": 0,
+          "seconds": 601.598,
+          "responses": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "tm-092",
+      "repo": "ronikobrosly/causal-curve",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 49,
+          "seconds": 1794.62,
+          "responses": 49,
+          "prompt_tokens": 393909,
+          "completion_tokens": 16170
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 10,
+          "seconds": 1042.811,
+          "responses": 10,
+          "prompt_tokens": 70352,
+          "completion_tokens": 9150
+        }
+      }
+    },
+    {
+      "id": "tm-093",
+      "repo": "PennState/canvasapi",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 38,
+          "seconds": 1800.009,
+          "responses": 37,
+          "prompt_tokens": 279093,
+          "completion_tokens": 17750
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 93.043,
+          "responses": 3,
+          "prompt_tokens": 13294,
+          "completion_tokens": 833
+        }
+      }
+    },
+    {
+      "id": "tm-094",
+      "repo": "naftulikay/ansible-role-degoss",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 48,
+          "seconds": 1426.288,
+          "responses": 48,
+          "prompt_tokens": 405750,
+          "completion_tokens": 14364
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 8,
+          "seconds": 399.937,
+          "responses": 8,
+          "prompt_tokens": 41469,
+          "completion_tokens": 3888
+        }
+      }
+    },
+    {
+      "id": "tm-095",
+      "repo": "anadolski/armmwave",
+      "environment": "reference_count_mismatch",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 13,
+          "seconds": 288.751,
+          "responses": 13,
+          "prompt_tokens": 137752,
+          "completion_tokens": 2815
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 196.585,
+          "responses": 4,
+          "prompt_tokens": 14947,
+          "completion_tokens": 1881
+        }
+      }
+    },
+    {
+      "id": "tm-096",
+      "repo": "mzjp2/mdtable",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "model_final",
+          "requests": 17,
+          "seconds": 362.336,
+          "responses": 17,
+          "prompt_tokens": 151539,
+          "completion_tokens": 3521
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 153.195,
+          "responses": 4,
+          "prompt_tokens": 23275,
+          "completion_tokens": 1437
+        }
+      }
+    },
+    {
+      "id": "tm-097",
+      "repo": "rclement/flask-language",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 53,
+          "seconds": 1800.006,
+          "responses": 52,
+          "prompt_tokens": 413793,
+          "completion_tokens": 18205
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 218.403,
+          "responses": 4,
+          "prompt_tokens": 22972,
+          "completion_tokens": 2088
+        }
+      }
+    },
+    {
+      "id": "tm-098",
+      "repo": "blockchain-etl/icon-etl",
+      "environment": "reference_count_mismatch",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 17,
+          "seconds": 1800.01,
+          "responses": 16,
+          "prompt_tokens": 130153,
+          "completion_tokens": 17488
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 14,
+          "seconds": 1708.581,
+          "responses": 14,
+          "prompt_tokens": 70980,
+          "completion_tokens": 17052
+        }
+      }
+    },
+    {
+      "id": "tm-099",
+      "repo": "demorest/sdmpy",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "wall_limit",
+          "requests": 49,
+          "seconds": 1800.007,
+          "responses": 48,
+          "prompt_tokens": 325245,
+          "completion_tokens": 18225
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 3,
+          "seconds": 174.402,
+          "responses": 3,
+          "prompt_tokens": 8551,
+          "completion_tokens": 1419
+        }
+      }
+    },
+    {
+      "id": "tm-100",
+      "repo": "joway/lemon",
+      "environment": "confirmed",
+      "arms": {
+        "generic": {
+          "resolved": false,
+          "script_pass": false,
+          "stop": "wall_limit",
+          "requests": 41,
+          "seconds": 1800.011,
+          "responses": 41,
+          "prompt_tokens": 321629,
+          "completion_tokens": 12391
+        },
+        "migration": {
+          "resolved": true,
+          "script_pass": true,
+          "stop": "checks_passed",
+          "requests": 4,
+          "seconds": 291.115,
+          "responses": 4,
+          "prompt_tokens": 16208,
+          "completion_tokens": 2806
+        }
+      }
+    }
+  ]
+}

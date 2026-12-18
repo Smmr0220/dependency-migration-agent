@@ -1,0 +1,17 @@
+{
+  "id": "tm-072",
+  "group": "generic",
+  "series": "first",
+  "stop": "interrupted",
+  "public_input_mtime_utc": "2026-12-01T08:51:59.563887+00:00",
+  "last_request_mtime_utc": "2026-12-01T09:02:01.910583+00:00",
+  "observed_seconds_lower_bound": 602.347,
+  "actual_elapsed_seconds": null,
+  "last_inflight_request_sha256": "23cbe2211a04277717d4485b186eaa82ba711ad49fe40b69fcd9bd798015c5ed",
+  "inflight_messages_match_last_submission": true,
+  "original_log_sha256": "76006d8ec1d91fc0ccf2db47db2fde3afe8d0277a62ef70adcdd4de3c60f7c93",
+  "patch_sha256": "0bef9eda0a7cbfc1489469db61f2ab4e5e96784db638195b29fd35c2a65911ad",
+  "extra_model_calls_to_archive": 0,
+  "worker_exit": null,
+  "makeup_series": "tm072-makeup"
+}

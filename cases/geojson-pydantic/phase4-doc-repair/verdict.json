@@ -1,0 +1,39 @@
+{
+  "case": "geojson-pydantic",
+  "split": "development",
+  "base": "8a07ab86373fb289c6a4ce34c2105a777debe380",
+  "target": "v2",
+  "expected_environment": {
+    "python": "3.11.18",
+    "pydantic": "2.0.2",
+    "typing_extensions": "4.16.0",
+    "pydantic-core": "2.1.2",
+    "annotated-types": "0.8.0"
+  },
+  "status": "failed",
+  "stage": "import",
+  "tests_run": 0,
+  "tests": {
+    "check_point_wkt.PointWktTest.test_preserves_longitude_latitude_order": {
+      "status": "not_run"
+    },
+    "check_western_point.WesternPointWktTest.test_preserves_negative_longitude": {
+      "status": "not_run"
+    }
+  },
+  "suite_sha256": "5711c57855a848026efbbd27f1260579050b24be9a68b87817b43dfd90366870",
+  "patch_sha256": "7b91dbd1f24381aa6986567cb18fcee92b6c4531bf9c516351500e06e25a6997",
+  "changed_files": [
+    "geojson_pydantic/features.py"
+  ],
+  "candidate_tree": "d0b93af3ab7a17f2a775e191126f88cb06f7108c",
+  "environment": {
+    "python": "3.11.18",
+    "pydantic": "2.0.2",
+    "typing_extensions": "4.16.0",
+    "pydantic-core": "2.1.2",
+    "annotated-types": "0.8.0"
+  },
+  "module_origin": "geojson_pydantic/__init__.py",
+  "detail": "Traceback (most recent call last):\n  File \"<project>/cases/_run_checks.py\", line 81, in run\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"<project>/cases/geojson-pydantic/check_point_wkt.py\", line 5, in <module>\n    from geojson_pydantic import Point\n  File \"<checkout>/geojson_pydantic/__init__.py\", line 3, in <module>\n    from .features import Feature, FeatureCollection  # noqa\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>/geojson_pydantic/features.py\", line 8, in <module>\n    from geojson_pydantic.geometries import Geometry, GeometryCollection\n  File \"<checkout>/geojson_pydantic/geometries.py\", line 9, in <module>\n    from pydantic.error_wrappers import ErrorWrapper\n  File \"<project>/.tmp/geojson-pydantic/v2/lib/python3.11/site-packages/pydantic/_migration.py\", line 285, in wrapper\n    raise PydanticImportError(f'`{import_path}` has been removed in V2.')\npydantic.errors.PydanticImportError: `pydantic.error_wrappers:ErrorWrapper` has been removed in V2.\n\nFor further information visit https://errors.pydantic.dev/2.0.2/u/import-error\n"
+}

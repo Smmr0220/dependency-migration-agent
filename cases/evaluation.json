@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "environments": {
+    "v1": {"python": "3.11.18", "pydantic": "1.10.11", "typing_extensions": "4.16.0"},
+    "v2": {"python": "3.11.18", "pydantic": "2.0.2", "typing_extensions": "4.16.0", "pydantic-core": "2.1.2", "annotated-types": "0.8.0"}
+  },
+  "comparison": {
+    "groups": ["bump-pydantic==0.8.0", "corecoder-generic", "corecoder-migration"],
+    "attempts_per_task": 1,
+    "model_groups": {"provider": "local Qwen, identical served model ID and configuration", "temperature": 0, "context_tokens": 16384, "max_output_tokens_per_call": 3072, "max_model_calls_per_task": 20, "wall_seconds_per_task": 600},
+    "verification_timeout_seconds": 30
+  },
+  "cases": {
+    "geojson-pydantic": {
+      "split": "development",
+      "task": "迁移 GeoJSON 点模型，并保持二维坐标导出的 WKT。",
+      "repository": "https://github.com/developmentseed/geojson-pydantic.git",
+      "commit": "8a07ab86373fb289c6a4ce34c2105a777debe380",
+      "editable": "geojson_pydantic", "module": "geojson_pydantic",
+      "tests": ["check_point_wkt.PointWktTest.test_preserves_longitude_latitude_order", "check_western_point.WesternPointWktTest.test_preserves_negative_longitude"],
+      "suite_sha256": "5711c57855a848026efbbd27f1260579050b24be9a68b87817b43dfd90366870"
+    },
+    "pys2": {
+      "split": "development",
+      "task": "迁移 Semantic Scholar 主题数据模型，保持对部分字段缺失的响应的兼容性。",
+      "repository": "https://github.com/mirandrom/PyS2.git",
+      "commit": "9bf44f0ad16d9ccdeadd4cff719eda2a8e42cc84",
+      "editable": "s2", "module": "s2",
+      "extra_distributions": {"requests": "2.32.5", "urllib3": "2.5.0", "charset-normalizer": "3.4.3", "certifi": "2025.8.3", "idna": "3.10"},
+      "tests": ["check_topic.TopicTest.test_partial_topic", "check_topic.TopicTest.test_supplied_id"],
+      "suite_sha256": "d19234348d3181d3a055561a3dfdfe7bb45c085f8fe778a85598380ac4ab3da0"
+    },
+    "parcel-code": {
+      "split": "development",
+      "task": "迁移快递标签模型，保持合法和非法运单号的判定。",
+      "source_sha256": "c56c1d443b9fcb56ffe856042a0af67ed8b187cd8d7f8b76acb930bd90ff2a10",
+      "editable": "app.py", "module": "app",
+      "tests": ["check_behavior.ParcelTest.test_accepts_label", "check_behavior.ParcelTest.test_rejects_trailing_digit"],
+      "suite_sha256": "d709071059c41130d730746fab66eddd1e5fce4e6c905e528b8e43c2d8abdddf"
+    },
+    "account-profile": {
+      "split": "holdout",
+      "task": "迁移账号档案读取接口，保持从记录对象读取字段与拒绝缺失必填字段的行为。",
+      "source_sha256": "4db048d97daaba2096ff7a276945c9933d3aeaf30d761bc24e9a8d7f39914fdd",
+      "editable": "app.py", "module": "app",
+      "tests": ["check_behavior.ProfileTest.test_reads_record_attributes", "check_behavior.ProfileTest.test_requires_id"],
+      "suite_sha256": "3184f2581766fa6446f24103ecf2d6d366fba578bf48c0a2ab6f6cb2da718b05"
+    },
+    "inventory-balance": {
+      "split": "holdout",
+      "task": "迁移库存预留模型，保持跨字段的数量约束。",
+      "source_sha256": "369827ef0c6beb78e2409ed8ed8b03019123c5d16c93bd6fa53b562a264f64dd",
+      "editable": "app.py", "module": "app",
+      "tests": ["check_behavior.StockTest.test_all_items_reserved", "check_behavior.StockTest.test_rejects_overbooking"],
+      "suite_sha256": "7a4ce3bf9f9afdb610aacdd9d81e54189552997d4367fcea6bd074ddfa450a7e"
+    },
+    "invoice-json": {
+      "split": "holdout",
+      "task": "迁移账单导出接口，保持 JSON 金额字段的数值语义。",
+      "source_sha256": "164aa2f28b5d39d7ea9c78421e4ef92370e5e07b3142bef1ef029806a51b355f",
+      "editable": "app.py", "module": "app",
+      "tests": ["check_behavior.InvoiceTest.test_fractional_amount", "check_behavior.InvoiceTest.test_zero_amount"],
+      "suite_sha256": "33fd2c4b12ac3964758e8ffff5a69abec6fc2fe9f7ff9e60bb3b1b1f0d478990"
+    }
+  }
+}

@@ -60,45 +60,39 @@ class EditFileTool(Tool):
                         raw = f.read()
                 except UnicodeDecodeError:
                     return f"Error: {file_path} is not a UTF-8 text file (edit_file only edits text files)"
-                # match on LF text, as read_file shows it, then write back the
-                # file's most common line ending instead of the platform's
-                crlf = raw.count("\r\n")
-                counts = {"\n": raw.count("\n") - crlf, "\r\n": crlf, "\r": raw.count("\r") - crlf}
-                eol = max(counts, key=counts.get) if any(counts.values()) else os.linesep
-                content = raw.replace("\r\n", "\n").replace("\r", "\n")
-                old_string = old_string.replace("\r\n", "\n")
-                new_string = new_string.replace("\r\n", "\n")
-                occurrences = content.count(old_string)
-
-                if occurrences == 0:
-                    preview = content[:500] + ("..." if len(content) > 500 else "")
-                    return (
-                        f"Error: old_string not found in {file_path}.\n"
-                        f"File starts with:\n{preview}"
-                    )
-                if occurrences > 1:
-                    return (
-                        f"Error: old_string appears {occurrences} times in {file_path}. "
-                        f"Include more surrounding lines to make it unique."
-                    )
-
-                new_content = content.replace(old_string, new_string, 1)
-                if "\n" in old_string + new_string:
-                    out = new_content.replace("\n", eol)
-                else:  # one-line edit: every other byte stays as it was
-                    out = raw.replace(old_string, new_string, 1)
+                out, diff = prepare_edit(raw, old_string, new_string, file_path, diff_path=str(p))
                 _record_checkpoint(p)
                 with p.open("w", encoding="utf-8", newline="") as f:
                     f.write(out)
                 _record_write(p, p.read_bytes())
                 _changed_files.add(str(p))
 
-            # generate a unified diff so the user/LLM can see exactly what changed
-            diff = _unified_diff(content, new_content, str(p))
             return f"Edited {file_path}\n{diff}"
         except Exception as e:  # noqa: BLE001
             # boundary: the agent gets an error string, not a traceback
             return f"Error: {e}"
+
+
+def prepare_edit(raw: str, old_string: str, new_string: str, file_path: str, *, diff_path: str | None = None) -> tuple[str, str]:
+    """Compute the proposed bytes (as text) and display diff without touching the file."""
+    crlf = raw.count("\r\n")
+    counts = {"\n": raw.count("\n") - crlf, "\r\n": crlf, "\r": raw.count("\r") - crlf}
+    eol = max(counts, key=counts.get) if any(counts.values()) else os.linesep
+    content = raw.replace("\r\n", "\n").replace("\r", "\n")
+    old_string = old_string.replace("\r\n", "\n")
+    new_string = new_string.replace("\r\n", "\n")
+    occurrences = content.count(old_string)
+    if occurrences == 0:
+        preview = content[:500] + ("..." if len(content) > 500 else "")
+        raise ValueError(f"old_string not found in {file_path}.\nFile starts with:\n{preview}")
+    if occurrences > 1:
+        raise ValueError(f"old_string appears {occurrences} times in {file_path}. Include more surrounding lines to make it unique.")
+    new_content = content.replace(old_string, new_string, 1)
+    if "\n" in old_string + new_string:
+        out = new_content.replace("\n", eol)
+    else:  # Keep unrelated line endings intact for a one-line replacement.
+        out = raw.replace(old_string, new_string, 1)
+    return out, _unified_diff(content, new_content, diff_path or file_path)
 
 
 def _unified_diff(old: str, new: str, filename: str, context: int = 3) -> str:

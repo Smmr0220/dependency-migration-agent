@@ -32,6 +32,8 @@ class LLMResponse:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     reasoning_content: str | None = None
+    finish_reason: str | None = None
+    reasoning_tokens: int | None = None
 
     @property
     def message(self) -> dict:
@@ -155,6 +157,9 @@ class LLM:
         tools: list[dict] | None = None,
         on_token=None,
         on_reasoning=None,
+        *,
+        thinking_token_budget: int | None = None,
+        single_attempt: bool = False,
     ) -> LLMResponse:
         """Send messages, stream back response, handle tool calls.
 
@@ -171,6 +176,8 @@ class LLM:
         }
         if tools:
             params["tools"] = tools
+        if thinking_token_budget is not None:
+            params["extra_body"] = {**(params.get("extra_body") or {}), "thinking_token_budget": thinking_token_budget}
 
         # Provider-dialect fallbacks. A 400 that names a parameter is adapted
         # (newer OpenAI models take max_completion_tokens, default temperature
@@ -181,6 +188,8 @@ class LLM:
         # exhausted retries. LiteLLM never lands here: drop_params strips
         # unsupported keys on that path.
         params["stream_options"] = {"include_usage": True}
+        if single_attempt:
+            return self._drain(self._call_with_retry(params, max_retries=1), on_token, on_reasoning)
         last_err = None
         for attempt in range(3):
             while True:
@@ -218,6 +227,8 @@ class LLM:
         tc_map: dict[int, dict] = {}  # index -> {id, name, arguments_str}
         prompt_tok = 0
         completion_tok = 0
+        reasoning_tokens = None
+        finish_reason = None
 
         for chunk in stream:
             # usage info comes in the final chunk; getattr-style reads stay safe
@@ -228,10 +239,15 @@ class LLM:
                 # running totals below don't blow up on int + None
                 prompt_tok = getattr(usage, "prompt_tokens", 0) or 0
                 completion_tok = getattr(usage, "completion_tokens", 0) or 0
+                details = getattr(usage, "completion_tokens_details", None)
+                if (n := getattr(details, "reasoning_tokens", None)) is not None:
+                    reasoning_tokens = n
 
             if not getattr(chunk, "choices", None):
                 continue
-            delta = chunk.choices[0].delta
+            choice = chunk.choices[0]
+            finish_reason = getattr(choice, "finish_reason", None) or finish_reason
+            delta = getattr(choice, "delta", None)
 
             # thinking models stream their chain-of-thought separately; show
             # it when someone is listening, but never mix it into the reply.
@@ -285,6 +301,8 @@ class LLM:
             tool_calls=parsed,
             prompt_tokens=prompt_tok,
             completion_tokens=completion_tok,
+            finish_reason=finish_reason,
+            reasoning_tokens=reasoning_tokens,
             reasoning_content=(
                 "".join(reasoning_parts) if reasoning_parts is not None else None
             ),
@@ -292,9 +310,10 @@ class LLM:
 
     def _call_with_retry(self, params: dict, max_retries: int = 3):
         """Retry on transient errors with exponential backoff."""
+        client = self.client.with_options(max_retries=0) if max_retries == 1 and self.client.max_retries != 0 else self.client
         for attempt in range(max_retries):
             try:
-                return self.client.chat.completions.create(**params)
+                return client.chat.completions.create(**params)
             except (RateLimitError, APITimeoutError, APIConnectionError):
                 if attempt == max_retries - 1:
                     raise
@@ -343,6 +362,8 @@ class LiteLLM(LLM):
         import litellm
 
         params["drop_params"] = True
+        if max_retries == 1:
+            params["num_retries"] = 0
         if self.api_key:
             params["api_key"] = self.api_key
         if self.base_url:

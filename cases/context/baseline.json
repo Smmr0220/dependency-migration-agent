@@ -1,0 +1,121 @@
+{
+  "phase": "5.1",
+  "split": "development",
+  "baseline": "4.7 成功版的迁移策略。run-01 用于观察旧问题，run-02 用作成功对照。",
+  "upstream_corecoder_commit": "f5d7fb3b4076c66d723115594dce483e1d0c4598",
+  "working_source_sha256": {
+    "corecoder/direct_migration.py": "5dcb593e126e73a72f561c99c32f30b662d48633b691914ed1b292fd806d880b",
+    "corecoder/migrate_repo.py": "5cf1102722fe4fa689aa12e6c1a7752b146bedd8b3bcf28bc44acd66322ca754",
+    "corecoder/repo_checks.py": "124945fc26d03ea24056725f6cf961a485a8f8f6d9e951cb28b187de0f8e6bda",
+    "corecoder/tools/scoped_source.py": "959b08201e4190c9ee71db6d259080edff1627abbfae232dcbb6d58b3c2617c0"
+  },
+  "policy": {
+    "command_tail_bytes": 32768,
+    "diagnostic_tail_chars": 5600,
+    "observation_target_chars": 20000,
+    "read_limit_lines": 100,
+    "source_view_head_chars": 7000,
+    "selection": "当前故障源码和首个命中的手册片段优先，然后在剩余空间里放最近的工具结果。",
+    "investigate_tools": [
+      "read_file",
+      "grep",
+      "search_migration_docs"
+    ],
+    "decide_tools": [
+      "apply_source_edits",
+      "request_evidence"
+    ]
+  },
+  "task": {
+    "base": "8a07ab86373fb289c6a4ce34c2105a777debe380",
+    "editable": "geojson_pydantic",
+    "model": "qwen38-flash-next",
+    "temperature": 0,
+    "max_output_tokens": 3072,
+    "max_calls": 60
+  },
+  "trace_sha256": {
+    "run-01": "a5d74cf0fadfccd95f219429918b4e87c4dcea2fd138d5becde3971964ece382",
+    "run-02": "0ee29208a541d90434d7ace7f3f95763171b614a2370bc71f10b223e1e3cc1e8"
+  },
+  "source": {
+    "path": "geojson_pydantic/features.py",
+    "lines": {
+      "6": "from pydantic.generics import GenericModel",
+      "16": "class Feature(GenericModel, Generic[Geom, Props], GeoInterfaceMixin):",
+      "36": "class FeatureCollection(GenericModel, Generic[Geom, Props], GeoInterfaceMixin):"
+    }
+  },
+  "turns": [
+    {
+      "run": "run-01",
+      "call": 2,
+      "read": 7,
+      "request": 9,
+      "reply": 10,
+      "visible": [
+        6,
+        16,
+        36
+      ]
+    },
+    {
+      "run": "run-01",
+      "call": 5,
+      "read": 7,
+      "request": 23,
+      "reply": 24,
+      "visible": []
+    },
+    {
+      "run": "run-02",
+      "call": 2,
+      "read": 6,
+      "request": 8,
+      "reply": 9,
+      "visible": [
+        6,
+        16,
+        36
+      ]
+    }
+  ],
+  "samples": {
+    "run": "run-02",
+    "check_record": 3,
+    "error_prefix": "ImportError: cannot import name 'GenericModel' from 'pydantic.generics'",
+    "error_lines": [
+      21,
+      41
+    ],
+    "padding_line": "ordinary progress\n",
+    "padding_count": 2048,
+    "read_record": 6,
+    "edit_reply_record": 9,
+    "edit_result_record": 10,
+    "sha256": {
+      "short.log": "a4148ffede4461542bf4fe73be4dce4cb795f2b13315a936937fce374bf4b935",
+      "long.log": "39a00bdb5ac86bc6471f310d34663831944b78f2a8d1e7e064167d815bc5d3e2",
+      "before/geojson_pydantic/features.py": "6164813cdeae0cf63a771bc6c2198e87f11c9aff201bdb3bd4536f4bfe80447d",
+      "after/geojson_pydantic/features.py": "72c83da8ee6ab91583e20a365b1daf1e3855533915e35ae2ba5ea4237ed3201d"
+    },
+    "old_line": [
+      16,
+      "class Feature(GenericModel, Generic[Geom, Props], GeoInterfaceMixin):"
+    ],
+    "new_line": [
+      15,
+      "class Feature(BaseModel, Generic[Geom, Props], GeoInterfaceMixin):"
+    ],
+    "baseline_short_log": {
+      "request_record": 4,
+      "request_checks_sha256": "1ec75a518040c9282c14bc1092f215c4f5c17a4007c20a8df359e58ed29c5d5b"
+    },
+    "baseline_long_log": {
+      "omitted_output_bytes": 7279,
+      "captured_tail_sha256": "c4728c750e27520a79798269232501112bdb7a96cdd74fb7a083626c72d31c41",
+      "request_checks_sha256": "f7a4fd0d91e84b85a501f42768e4b538e1800049e6a9592f8f153cfd5afb213e",
+      "error_visible": false
+    }
+  }
+}

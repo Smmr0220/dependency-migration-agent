@@ -15,3 +15,13 @@ venv/
 .DS_Store
 .pytest_cache/
 .tmp/
+.env.*
+!.env.example
+*.sqlite3*
+/PLAN.md
+/AGENTS.md
+/.state/
+/runs/
+/cases/phase8/verified100/evidence/attempts/
+/cases/phase8/verified100/evidence/target/
+/cases/phase8/verified100/evidence/controls/

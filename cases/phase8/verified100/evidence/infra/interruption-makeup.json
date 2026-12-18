@@ -1,0 +1,9 @@
+{
+  "series": "first",
+  "policy": "Keep the originally submitted patch and first-attempt grade for every task. Separately replace both arms of each pair with a documented evaluator-process interruption. Select cases by infrastructure evidence before running the makeup. Never replace an ordinary model error, time limit or failed test just because an arm failed.",
+  "pairs": {
+    "tm-072": {"series": "tm072-makeup", "interrupted": {"generic": 22}, "evidence": "tm-072-interruption/receipt.json"},
+    "tm-078": {"series": "tm078-makeup", "interrupted": {}, "evidence": "tm-078-transport/receipt.json"},
+    "tm-079": {"series": "tm079-makeup", "interrupted": {"generic": 11, "migration": 5}, "evidence": "tm-079-interruption/README.md"}
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "split": "development",
+  "guide_sha256": "fc8b2238bc21a0a401edb40a2cad10fa90efa1e72ea4d3750f2177dbd6ef1527",
+  "queries": [
+    {
+      "id": "geojson-parse-obj",
+      "kind": "answerable",
+      "question": "GeoJSON 的 Point.parse_obj 在 V2 中对应哪个方法？",
+      "version": "2.0.2",
+      "terms": ["Point", "parse_obj"],
+      "sources": [
+        {"origin": "GeoJSON 上游迁移前的点模型构造代码", "location": "https://github.com/developmentseed/geojson-pydantic/blob/8a07ab86373fb289c6a4ce34c2105a777debe380/geojson_pydantic/geometries.py#L326"}
+      ],
+      "expected_chunks": ["pydantic/2.0.2/migration:L55"],
+      "criterion": "方法对照表将 parse_obj() 对应到 model_validate()。"
+    },
+    {
+      "id": "geojson-allow-reuse",
+      "kind": "answerable",
+      "question": "GeoJSON 注册校验函数时传入 allow_reuse=True，迁移时怎么处理？",
+      "version": "2.0.2",
+      "terms": ["validator", "allow_reuse"],
+      "sources": [
+        {"origin": "GeoJSON 上游迁移前对边界框校验函数的实际调用", "location": "https://github.com/developmentseed/geojson-pydantic/blob/8a07ab86373fb289c6a4ce34c2105a777debe380/geojson_pydantic/features.py#L25"}
+      ],
+      "expected_chunks": ["pydantic/2.0.2/migration:L310"],
+      "criterion": "专门讲解 allow_reuse 的小节说明，原先传 True 的代码通常可以删掉这个关键字参数。"
+    },
+    {
+      "id": "pys2-optional-field",
+      "kind": "answerable",
+      "question": "PyS2 的字段标了 Optional，为什么省略它仍会报 Field required？",
+      "version": "2.0.2",
+      "terms": ["Optional", "Field required"],
+      "sources": [
+        {"origin": "PyS2 上游给主题模型添加的字段类型标注", "location": "https://github.com/mirandrom/PyS2/blob/9bf44f0ad16d9ccdeadd4cff719eda2a8e42cc84/s2/models.py#L20-L22"},
+        {"origin": "阶段二编写的公开行为用例，在构造主题时省略两个字段", "location": "cases/pys2/check_topic.py:8"},
+        {"origin": "阶段二验收器生成的 V2 开发报告，两个缺失字段均报告 Field required", "location": ".tmp/phase2-reports/pys2-v2.json:24"}
+      ],
+      "expected_chunks": ["pydantic/2.0.2/migration:L478"],
+      "criterion": "文档区分允许 None 和允许省略字段，并给出有默认值和无默认值两种 Optional 标注。"
+    },
+    {
+      "id": "geojson-error-wrapper",
+      "kind": "partial",
+      "question": "GeoJSON 的 ErrorWrapper 导入失败，手册能否直接给出这个项目的具体替换写法？",
+      "version": "2.0.2",
+      "terms": ["pydantic.error_wrappers", "ErrorWrapper"],
+      "sources": [
+        {"origin": "阶段三一次编辑之后由独立验收器得到的真实导入错误", "location": "cases/geojson-pydantic/edit-once-verdict.json:38"}
+      ],
+      "expected_chunks": ["pydantic/2.0.2/migration:L734"],
+      "criterion": "移除清单可证实 ErrorWrapper 已移除。仅凭这份清单无法确定 GeoJSON 中构造错误的具体替代写法。"
+    },
+    {
+      "id": "geojson-western-wkt",
+      "kind": "no_rule",
+      "question": "GeoJSON 的点模型导出 WKT 时，西经的负号应该怎样保留？",
+      "version": "2.0.2",
+      "terms": ["BaseModel", "WKT"],
+      "sources": [
+        {"origin": "GeoJSON 上游点模型的父类继承 BaseModel 并提供 wkt 导出", "location": "https://github.com/developmentseed/geojson-pydantic/blob/8a07ab86373fb289c6a4ce34c2105a777debe380/geojson_pydantic/geometries.py#L76-L115"},
+        {"origin": "阶段二编写的西经负号公开行为用例，本题依据该业务要求构造", "location": "cases/geojson-pydantic/check_western_point.py:11"}
+      ],
+      "expected_chunks": [],
+      "criterion": "这份迁移指南没有 WKT 西经符号的业务规则。记录是否返回了仅有词面重合的章节。"
+    },
+    {
+      "id": "unindexed-version",
+      "kind": "missing_version",
+      "question": "本地只收录 2.0.2，查询 2.1.0 的同一方法时会返回什么？",
+      "version": "2.1.0",
+      "terms": ["Point", "parse_obj"],
+      "sources": [
+        {"origin": "版本过滤对照。沿用第一题的上游调用，仅更改查询目标版本", "location": "https://github.com/developmentseed/geojson-pydantic/blob/8a07ab86373fb289c6a4ce34c2105a777debe380/geojson_pydantic/geometries.py#L326"}
+      ],
+      "expected_chunks": [],
+      "criterion": "预期为空。返回本地 2.0.2 的任一小节都记作版本过滤失败。"
+    },
+    {
+      "id": "geojson-generic-model-replay",
+      "kind": "regression",
+      "question": "复查 4.1 的 GenericModel 导入错误。",
+      "version": "2.0.2",
+      "terms": ["pydantic.generics", "GenericModel"],
+      "sources": [
+        {"origin": "阶段三通用基线第一次公开检查返回的原始错误", "location": "cases/geojson-pydantic/generic-baseline/trace.jsonl:7"},
+        {"origin": "阶段 4.1 已归档的查询和成绩，本次只作旧题复查", "location": "cases/geojson-pydantic/phase4-doc-retrieval.json"}
+      ],
+      "expected_chunks": ["pydantic/2.0.2/migration:L111"],
+      "criterion": "泛型章节解释新版可用 BaseModel 与 Generic[T] 定义泛型模型。"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Preserve the bytes used for fixture and evaluation fingerprints.
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.patch -text -whitespace
+*.lock text eol=lf
+# Frozen evaluator includes a trailing blank line in the registered file digest.
+cases/phase8/verified100/suite.py whitespace=-blank-at-eof

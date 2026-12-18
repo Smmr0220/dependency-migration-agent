@@ -1,0 +1,65 @@
+{
+  "group": "corecoder-guided-repair",
+  "case": "geojson-pydantic",
+  "split": "development",
+  "base": "8a07ab86373fb289c6a4ce34c2105a777debe380",
+  "model": "qwen38-flash-next",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "budget": {
+    "provider": "local Qwen, identical served model ID and configuration",
+    "temperature": 0,
+    "context_tokens": 16384,
+    "max_output_tokens_per_call": 3072,
+    "max_model_calls_per_task": 20,
+    "wall_seconds_per_task": 600
+  },
+  "attempts": 1,
+  "registry_sha256": "8b8ff1e38b20a3838ec9b4349abd118c4532416190803ec96b415c6f0e1d3c66",
+  "patch_sha256": "7b91dbd1f24381aa6986567cb18fcee92b6c4531bf9c516351500e06e25a6997",
+  "stop_reason": "model_final",
+  "worker_exit": 0,
+  "worker_error": null,
+  "agent_seconds": 262.687,
+  "verification_seconds": 0.175,
+  "partial_log_bytes": 0,
+  "model_requests": 14,
+  "requests_by_purpose": {
+    "agent": 14
+  },
+  "model_responses": 14,
+  "requests_without_usage": 0,
+  "reported_prompt_tokens": 73662,
+  "reported_completion_tokens": 2552,
+  "tool_requests": 14,
+  "tool_results": {
+    "run_public_checks": 2,
+    "grep": 2,
+    "search_migration_docs": 1,
+    "read_file": 6,
+    "edit_file": 3
+  },
+  "confirmed_edits": 3,
+  "public_checks": [
+    {
+      "call": 1,
+      "status": "failed",
+      "stage": "import",
+      "tests_run": 0
+    },
+    {
+      "call": 13,
+      "status": "failed",
+      "stage": "import",
+      "tests_run": 0
+    }
+  ],
+  "verdict": {
+    "status": "failed",
+    "stage": "import",
+    "tests_run": 0,
+    "changed_files": [
+      "geojson_pydantic/features.py"
+    ],
+    "candidate_tree": "d0b93af3ab7a17f2a775e191126f88cb06f7108c"
+  }
+}

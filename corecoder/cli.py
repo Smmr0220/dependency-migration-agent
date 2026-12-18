@@ -17,6 +17,7 @@ from .config import Config
 from .hooks import load_hooks
 from .llm import LLM, LiteLLM
 from .mcp import load_mcp_tools
+from .migration.cli import add_commands
 from .permissions import DEFAULT_STORE, Permission
 from .session import list_sessions, load_session, save_session
 from .tools import ALL_TOOLS
@@ -28,7 +29,8 @@ err_console = Console(stderr=True)
 def _parse_args():
     p = argparse.ArgumentParser(
         prog="corecoder",
-        description="Minimal AI coding agent. Works with any OpenAI-compatible LLM.",
+        description="Interactive coding agent and single-repository Pydantic migration tasks.",
+        epilog="Interactive chat: corecoder. Run a migration: corecoder migrate-repo --task TASK.json --output NEW_DIR.",
     )
     p.add_argument("-m", "--model", help="Model name (default: $CORECODER_MODEL or gpt-5.5)")
     p.add_argument("--base-url", help="API base URL (default: $OPENAI_BASE_URL)")
@@ -38,11 +40,14 @@ def _parse_args():
     p.add_argument("--demo", action="store_true", help="Run the offline scripted demo (no API key needed)")
     p.add_argument("-r", "--resume", metavar="ID", help="Resume a saved session")
     p.add_argument("-v", "--version", action="version", version=f"%(prog)s {__version__}")
+    add_commands(p.add_subparsers(dest="command", title="migration commands", metavar="COMMAND"))
     return p.parse_args()
 
 
 def main():
     args = _parse_args()
+    if args.command:
+        raise SystemExit(args.handler(args))
 
     if args.demo:
         from .demo import run_demo

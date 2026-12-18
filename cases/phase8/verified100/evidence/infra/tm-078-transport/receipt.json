@@ -1,0 +1,29 @@
+{
+  "id": "tm-078",
+  "group": "generic",
+  "series": "first",
+  "symptom": "APITimeoutError: Request timed out.",
+  "lost_submission": 12,
+  "transport_request_sha256": "d4d1328fa0b5ac934ac98f9f1f4f8ffd9503ca0b1685172e2127490ddc1e4f6e",
+  "queued_utc": "2026-12-02T03:11:40.773777+00:00",
+  "transport_request_matches_archived_model_messages": true,
+  "recorded_forwarder_exit_code": 143,
+  "signal_source": "unknown",
+  "first_patch_sha256": "61a254e13063fc85b67a0ba03c4ab7f1076c543791f639f883dbf620e17c330d",
+  "independent_passed": [
+    {
+      "passed": true,
+      "reported_tests": 67
+    },
+    {
+      "passed": true,
+      "reported_tests": 67
+    }
+  ],
+  "new_backend_after_reconnect": {
+    "model_endpoint_http_status": 200,
+    "model_id": "qwen38-flash-next",
+    "both_tm079_workers_received_a_response": true
+  },
+  "scoring": "Original worker recorded an API timeout and the usual grader archived two successful grades. No additional submission from this first attempt was sent."
+}

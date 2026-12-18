@@ -1,0 +1,19 @@
+{
+  "repository": ".tmp/cross-jinja-source",
+  "ref": "cf215390d4a4d6f0a4de27e2687eed176878f13d",
+  "editable": "src/jinja2",
+  "goal": "让 Jinja 在升级后的环境里仍能渲染模板，保留过滤器对普通文本及已标记为安全的 HTML 的处理行为，并保持已公开的函数可调用。",
+  "upgrades": [{
+    "package": "MarkupSafe",
+    "old_version": "1.1.1",
+    "target_version": "2.1.5",
+    "guide": ".tmp/jinja-markupsafe/upstream-guide/CHANGES.rst",
+    "guide_url": "https://github.com/pallets/markupsafe/blob/fbba4acd0312826cec9cfe18371c7df07962cb65/CHANGES.rst",
+    "guide_sha256": "0dd84d23fe91fa51c4672563b858acc50f50836f1ec7f7dadc4c9c7d2020615d"
+  }],
+  "old_python": ".tmp/jinja-markupsafe/old/bin/python",
+  "target_python": ".tmp/jinja-markupsafe/target/bin/python",
+  "dependency_paths": ["cases/cross-dependency/checks"],
+  "check": ["python", "-m", "pytest", "-q", "tests/test_filters.py", "--pyargs", "check_jinja_compat"],
+  "repeatable_check": true
+}

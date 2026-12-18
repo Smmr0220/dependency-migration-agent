@@ -40,17 +40,18 @@ class ReadFileTool(Tool):
                 return f"Error: {file_path} is a directory, not a file"
 
             text = p.read_text(encoding="utf-8", errors="replace")
-            lines = text.splitlines()
-            total = len(lines)
-
-            start = max(0, offset - 1)
-            chunk = lines[start : start + limit]
-            numbered = [f"{start + i + 1}\t{ln}" for i, ln in enumerate(chunk)]
-            result = "\n".join(numbered)
-
-            if total > start + limit:
-                result += f"\n... ({total} lines total, showing {start+1}-{start+len(chunk)})"
-            return result or "(empty file)"
+            return numbered_lines(text, offset, limit)
         except Exception as e:  # noqa: BLE001
             # boundary: the agent gets an error string, not a traceback
             return f"Error: {e}"
+
+
+def numbered_lines(text: str, offset: int, limit: int) -> str:
+    lines = text.splitlines()
+    total = len(lines)
+    start = max(0, offset - 1)
+    chunk = lines[start : start + limit]
+    result = "\n".join(f"{start + i + 1}\t{line}" for i, line in enumerate(chunk))
+    if total > start + limit:
+        result += f"\n... ({total} lines total, showing {start+1}-{start+len(chunk)})"
+    return result or "(empty file)"
