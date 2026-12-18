@@ -33,7 +33,7 @@ threading.Thread(target=self._read_loop, args=(self._proc,), daemon=True).start(
 
 失败只是这一次工具调用返回一个错误字符串，模型读到「这个服务现在不好使」然后自己想办法，主循环连一个异常都看不到。这个选择和第三篇讲模型接口时的原则是同一条：外围世界永远可能坏，内核不能跟着死。服务器真挂了也不是只能重启会话：REPL 里的 `/mcp` 列出每台服务器的状态，`/mcp reconnect <名字>` 起一个新进程、重新握手。agent 手里已有的工具挂在 client 上而不是进程上，新握手一落地就恢复可用。
 
-远程服务则把配置里的 `command` 换成 `url`，可选的 `headers` 放认证头。`mcp_http.py` 只负责 Streamable HTTP 的 POST、JSON/SSE 响应和会话头；初始化、工具包装、授权和 `/mcp reconnect` 仍复用原来的路径。HTTP 请求各有自己的连接和响应编号，不共享 stdio 的读线程。重连也不会重放失败调用，因为丢了响应不等于服务器没有执行。具体配置见[HTTP 示例](../examples/mcp_http.md)。
+远程服务则把配置里的 `command` 换成 `url`，可选的 `headers` 放认证头。`mcp_http.py` 只负责 Streamable HTTP 的 POST、JSON/SSE 响应和会话头；初始化、工具包装、授权和 `/mcp reconnect` 仍复用原来的路径。HTTP 请求各有自己的连接和响应编号，不共享 stdio 的读线程。重连也不会重放失败调用，因为丢了响应不等于服务器没有执行。具体配置见[HTTP 示例](../../examples/mcp_http.md)。
 
 ## 钩子：能否决，但永远杀不死循环
 

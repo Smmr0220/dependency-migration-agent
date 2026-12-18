@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[2]
-INPUT = Path(__file__).with_name("geojson-submit.json")
+INPUT = ROOT / "cases/service/geojson-submit.json"
 
 
 class ModelProbe(BaseHTTPRequestHandler):

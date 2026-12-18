@@ -4,13 +4,11 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - "article/**"
-      - "*.md"
+      - "docs/upstream/assets/**"
   pull_request:
     branches: [main]
     paths-ignore:
-      - "article/**"
-      - "*.md"
+      - "docs/upstream/assets/**"
 
 permissions:
   contents: read

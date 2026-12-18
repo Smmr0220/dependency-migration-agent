@@ -25,4 +25,4 @@ corecoder migrate-repo --task cases/cross-dependency/jinja-submit.json --output 
 corecoder check-repo --task cases/cross-dependency/jinja-submit.json --patch .tmp/my-jinja-run/candidate.patch
 ```
 
-换成[本项目的 GeoJSON 任务单](../service/geojson-submit.json)，同一入口会使用 Pydantic 的版本、文档和业务检查。[GeoJSON 环境准备步骤](../README.md#在新工作区首次准备)
+换成[本项目的 GeoJSON 任务单](../service/geojson-submit.json)，同一入口会使用 Pydantic 的版本、文档和业务检查。[GeoJSON 环境准备步骤](../geojson-pydantic/README.md#在新工作区首次准备)

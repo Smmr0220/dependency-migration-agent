@@ -2,7 +2,7 @@
 
 ## CoreCoder
 
-本项目从 Yufeng He 的 [CoreCoder v0.13.1](https://github.com/he-yufeng/CoreCoder/tree/f5d7fb3b4076c66d723115594dce483e1d0c4598) 继续开发，保留原有 Git 历史和 [MIT 许可](LICENSE)。上游提供了通用 Agent 循环、模型适配、工具定义、会话、权限和 CLI。[article](article/) 中的教程源自上游，部分行数引用已随代码调整。
+本项目从 Yufeng He 的 [CoreCoder v0.13.1](https://github.com/he-yufeng/CoreCoder/tree/f5d7fb3b4076c66d723115594dce483e1d0c4598) 继续开发，保留原有 Git 历史和 [MIT 许可](LICENSE)。上游提供了通用 Agent 循环、模型适配、工具定义、会话、权限和 CLI。[上游源码导读](docs/upstream/00-index.md) 中的教程源自上游，部分行数引用和相对链接已随代码与目录调整。
 
 本分支扩展了 CLI、模型请求与工具权限处理，增加 [Python 迁移流程和任务服务](corecoder/migration/)、[专用工具](corecoder/tools/)、[回归测试](tests/)和[公开案例与对照实验](cases/)。安装包名改为 `dependency-migration-agent`，Python 导入路径和终端命令仍使用 `corecoder`。版本号对应上游基础版本。
 

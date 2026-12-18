@@ -137,7 +137,7 @@ def test_unavailable_counter_is_reported_as_an_estimate():
 def test_fixed_public_inputs_reach_the_recipient_and_editor_offline(tmp_path):
     root = Path(__file__).resolve().parents[1]
     output = tmp_path / "result"
-    subprocess.run([sys.executable, str(root / "cases/context/verify_request_budget.py"), "--output", str(output)], check=True)
+    subprocess.run([sys.executable, str(root / "tests/replay/context/verify_request_budget.py"), "--output", str(output)], check=True)
     result = json.loads((output / "results.json").read_text())
     assert result["cases"]["normal"]["fault_lines"] == [6, 16, 36] and result["cases"]["log"]["log_bytes"] == 404
     assert result["edit"]["before_sha256"] == result["edit"]["after_refusal_sha256"] != result["edit"]["after_edit_sha256"]

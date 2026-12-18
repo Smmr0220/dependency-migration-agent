@@ -1,4 +1,4 @@
-"""Offline lesson 5.1: compare an earlier tool result with the messages actually sent to Qwen."""
+"""Compare file reads with the code visible to Qwen in recorded requests."""
 
 import argparse
 import json
@@ -6,11 +6,11 @@ import sys
 from hashlib import sha256
 from pathlib import Path
 
-from phase5_api import numbered_rows, source_ranges
+from corecoder.migration.context import numbered_rows
+from corecoder.tools.apply_source_edits import source_ranges
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
-RUNS = HERE.parent / "geojson-pydantic/direct-migration"
+ROOT = Path(__file__).resolve().parents[3]
+FIXTURES = ROOT / "tests/fixtures/geojson/context"
 
 
 def check_digest(data, expected, label):
@@ -21,7 +21,7 @@ def check_digest(data, expected, label):
 def load_runs(baseline):
     runs = {}
     for name, digest in baseline["trace_sha256"].items():
-        data = (RUNS / name / "trace.jsonl").read_bytes()
+        data = (FIXTURES / name / "trace.jsonl").read_bytes()
         check_digest(data, digest, name)
         records = {i: json.loads(line) for i, line in enumerate(data.splitlines(), 1)}
         if any(records[1][key] != value for key, value in baseline["task"].items()):
@@ -128,7 +128,7 @@ def sample_contents(baseline, runs):
 
 
 def main():
-    baseline = json.loads((HERE / "baseline.json").read_text(encoding="utf-8"))
+    baseline = json.loads((FIXTURES / "baseline.json").read_text(encoding="utf-8"))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sample", choices=baseline["samples"]["sha256"], help="按原字节输出指定的固定样本")
     args = parser.parse_args()
@@ -138,7 +138,7 @@ def main():
         sys.stdout.buffer.write(samples[args.sample].encode())
         return
 
-    print("5.1 离线回放　原始工具从 GeoJSON 外部项目的要素模型读回了以下三行")
+    print("离线回放　工具曾从 GeoJSON 源码读回以下三行")
     path = baseline["source"]["path"]
     original = samples[f"before/{path}"].splitlines()
     for n in baseline["source"]["lines"]:
@@ -146,13 +146,7 @@ def main():
     for turn in baseline["turns"]:
         show_turn(turn, runs[turn["run"]], baseline["source"])
 
-    changed = [p for p, digest in baseline["working_source_sha256"].items()
-               if not (ROOT / p).is_file() or sha256((ROOT / p).read_bytes()).hexdigest() != digest]
-    print("\n固定样本已核对　真实短日志、扩展长日志、同一文件编辑前后两个版本")
-    if changed:
-        print("当前工作区与登记时不同，以上仍按原始轨迹回放　", "、".join(changed))
-    else:
-        print("当前工作区的四个关键实现文件与登记的 4.7 指纹一致")
+    print("\n已核对公开回放样本中的短日志、扩展长日志和编辑前后的两个源码版本。")
 
 
 if __name__ == "__main__":

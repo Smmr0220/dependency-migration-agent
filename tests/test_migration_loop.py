@@ -15,8 +15,8 @@ from corecoder.tools.base import Tool
 def history(monkeypatch):
     cases = Path(__file__).resolve().parents[1] / "cases"
     monkeypatch.syspath_prepend(str(cases))
-    from migration_loop import MigrationLoop
-    from trace_doc_repair import ARCHIVE, check_outcome
+    from tests.replay.loop import MigrationLoop
+    from tests.replay.repair import ARCHIVE, check_outcome
 
     events = [json.loads(line) for line in (ARCHIVE / "trace.jsonl").read_text().splitlines()]
     before, after = [json.loads(e["result"]) for e in events if e["event"] == "tool_result" and e["name"] == "run_public_checks"]
@@ -42,7 +42,7 @@ def test_pass_requires_every_registered_check_to_run(history):
 
 
 def test_same_conversation_gets_new_failure_and_controller_checks_early_text(history, tmp_path, monkeypatch):
-    import run_migration as runner
+    from tests.replay import loop as runner
 
     loop, before, after = history
     passed = {

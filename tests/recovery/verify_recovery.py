@@ -12,8 +12,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-REFERENCE = HERE.parent / "context/phase5-acceptance/migration-01"
+REFERENCE = HERE.parent / "fixtures/geojson/recovery"
 CACHE = ROOT / ".tmp/geojson-pydantic"
+CHECKS = ROOT / "cases/geojson-pydantic"
 
 
 def read(path):
@@ -32,7 +33,7 @@ def repo_args():
     reference = read(REFERENCE / "summary.json")
     return [str(CACHE / "source"), "--ref", reference["base"], "--editable", reference["editable"],
             "--old-python", str(CACHE / "v1/bin/python"), "--target-python", str(CACHE / "v2/bin/python"),
-            "--target-version", "2.0.2", "--dependency-path", str(HERE.parent / "geojson-pydantic"),
+            "--target-version", "2.0.2", "--dependency-path", str(CHECKS),
             "--goal", reference["goal"], "--check", *reference["command"]]
 
 

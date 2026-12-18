@@ -152,9 +152,8 @@ def test_model_can_search_only_the_bound_version_and_parallel_calls_are_independ
         assert "non-empty list" in agent._exec_tool(ToolCall("bad", tool.name, {"query": invalid}))
 
 
-def test_lookup_replay_requires_the_model_to_receive_each_full_result_and_the_run_to_finish(monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "cases"))
-    from trace_doc_lookup import review
+def test_lookup_replay_requires_the_model_to_receive_each_full_result_and_the_run_to_finish():
+    from tests.replay.doc_lookup import review
 
     def request(turn, **seen):
         hashes = {name: sha256(content.encode()).hexdigest() for name, content in seen.items()}
@@ -187,9 +186,9 @@ def test_lookup_replay_requires_the_model_to_receive_each_full_result_and_the_ru
 
 
 def test_lookup_cli_replays_the_teaching_view_and_preserves_the_trace(tmp_path):
-    cases = Path(__file__).resolve().parents[1] / "cases"
-    command = [sys.executable, str(cases / "trace_doc_lookup.py")]
-    archive = (cases / "geojson-pydantic/phase4-doc-lookup.jsonl").read_bytes()
+    tests = Path(__file__).parent
+    command = [sys.executable, str(tests / "replay/doc_lookup.py")]
+    archive = (tests / "fixtures/geojson/doc-lookup.jsonl").read_bytes()
     trace = tmp_path / "lookup.jsonl"
 
     trace.write_bytes(archive)

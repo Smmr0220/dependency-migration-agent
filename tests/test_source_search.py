@@ -2,7 +2,6 @@
 
 import json
 import subprocess
-from pathlib import Path
 
 import pytest
 
@@ -43,9 +42,8 @@ def test_replaced_source_is_rechecked_before_access(source_tools):
     assert read.execute(str(model)).startswith("Read denied")
 
 
-def test_parallel_requests_do_not_count_as_a_followup(tmp_path, monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "cases"))
-    from trace_import import IMPORT_LINE, PREVIOUS_LINE, SOURCE, searched_then_read
+def test_parallel_requests_do_not_count_as_a_followup(tmp_path):
+    from tests.replay.observations import IMPORT_LINE, PREVIOUS_LINE, SOURCE, searched_then_read
 
     grep = {"id": "s", "function": {"name": "grep", "arguments": '{"pattern":"GenericModel"}'}}
     read = {"id": "r", "function": {"name": "read_file", "arguments": json.dumps({"file_path": str(SOURCE)})}}

@@ -1,12 +1,12 @@
 # 把迁移 Agent 用在自己的仓库
 
-[项目首页](README.md) · [先试 GeoJSON](cases/README.md) · [Jinja 和 MarkupSafe](cases/cross-dependency/README.md)
+[项目首页](../README.md) · [先试 GeoJSON](../cases/geojson-pydantic/README.md) · [Jinja 和 MarkupSafe](../cases/cross-dependency/README.md)
 
 ## 准备一次任务
 
 先确定要保住的行为。例如“模板渲染后，已标为安全的 HTML 不会被重复转义”。选择包含这种行为的测试，准备同一份仓库代码能够使用的两套 Python 环境。仅升级依赖时，尽量固定 Python 版本和无关包。
 
-以[示例任务](cases/service/geojson-submit.json)为起点另存一份。字段定义见[任务解析代码](corecoder/migration/submission.py)。
+以[示例任务](../cases/service/geojson-submit.json)为起点另存一份。字段定义见[任务解析代码](../corecoder/migration/submission.py)。
 
 | 字段 | 填写方式 |
 | --- | --- |
@@ -25,7 +25,7 @@
 
 ## 检查、修复和复验
 
-安装和模型配置见[首页](README.md)。将 `task` 换成你的任务单，将 `run` 设为新目录。分步运行，第一步在升级后复现失败会返回非零退出码。
+安装和模型配置见[首页](../README.md)。将 `task` 换成你的任务单，将 `run` 设为新目录。分步运行，第一步在升级后复现失败会返回非零退出码。
 
 ```bash
 task=cases/service/geojson-submit.json
@@ -64,4 +64,4 @@ curl -fS "http://127.0.0.1:8001/tasks/$task_id/artifacts/patch" -o .tmp/review.p
 
 任务完成后才能下载产物。将 `patch` 换成 `report` 可以下载检查报告。如需恢复中断任务，向 `POST /tasks/{task_id}/resume` 发送含当前 `attempt` 的 JSON 对象，按响应判断是否重新排队。
 
-[请求接口](corecoder/migration/service/api.py) · [任务登记与幂等](corecoder/migration/service/registry.py) · [领取和执行](corecoder/migration/service/worker.py) · [服务测试](tests/test_migration_api.py)
+[请求接口](../corecoder/migration/service/api.py) · [任务登记与幂等](../corecoder/migration/service/registry.py) · [领取和执行](../corecoder/migration/service/worker.py) · [服务测试](../tests/test_migration_api.py)

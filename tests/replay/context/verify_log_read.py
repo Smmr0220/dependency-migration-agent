@@ -6,10 +6,11 @@ import tempfile
 from hashlib import sha256
 from pathlib import Path
 
-from phase5_api import RepositoryTask, run_migration
-from replay import HERE, ROOT, load_runs, sample_contents
+from replay import FIXTURES, ROOT, load_runs, sample_contents
 
 from corecoder.llm import LLMResponse, ToolCall
+from corecoder.migration.repository import RepositoryTask
+from corecoder.migration.runner import run_migration
 
 
 class ScriptedReader:
@@ -33,7 +34,7 @@ class ScriptedReader:
 
 
 def verify(output):
-    fixed = json.loads((HERE / "baseline.json").read_text())
+    fixed = json.loads((FIXTURES / "baseline.json").read_text())
     runs = load_runs(fixed)
     long_log = sample_contents(fixed, runs)["long.log"].encode()
     spec = fixed["samples"]

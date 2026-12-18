@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from cases.recovery.verify_recovery import CACHE, HERE, REFERENCE, repo_args, rows
 from corecoder.tools.read_check_log import CheckLogs
+from tests.recovery.verify_recovery import CACHE, CHECKS, HERE, REFERENCE, repo_args, rows
 
 pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="Linux SIGKILL and process-group recovery")
 WORKER = [sys.executable, str(HERE / "fault_worker.py")]
@@ -172,7 +172,7 @@ def test_changed_external_checks_invalidate_the_saved_result(tmp_path):
     inputs = tmp_path / "checks"
     inputs.mkdir()
     for name in ("check_point_wkt", "check_western_point", "probe_geometry_errors"):
-        shutil.copy(HERE.parent / "geojson-pydantic" / f"{name}.py", inputs)
+        shutil.copy(CHECKS / f"{name}.py", inputs)
     cmd = command(directory)
     cmd[cmd.index("--dependency-path") + 1] = str(inputs)
     assert run(cmd, env=ENV | {"RECOVERY_BOUNDARY": "edit_prepared"}).returncode == -signal.SIGKILL

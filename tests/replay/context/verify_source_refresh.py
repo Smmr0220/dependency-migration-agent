@@ -10,16 +10,21 @@ import tempfile
 from hashlib import sha256
 from pathlib import Path
 
-from phase5_api import EDIT, MORE, CheckLogs, DirectMigration, RepositoryTask, numbered_rows, run_migration
-from replay import HERE, ROOT, load_runs
+from frozen_agent import DirectMigration
+from replay import FIXTURES, ROOT, load_runs
 from verify_request_budget import FAULT, fixed_samples, require, state_of
 
 from corecoder.llm import LLMResponse, ToolCall
+from corecoder.migration.agent import EDIT, MORE
+from corecoder.migration.context import numbered_rows
+from corecoder.migration.repository import RepositoryTask
+from corecoder.migration.runner import run_migration
+from corecoder.tools.read_check_log import CheckLogs
 from corecoder.tools.scoped_source import CheckoutSources
 
 CONTROL = "geojson_pydantic/control.py"
 COMMENT = "  # phase 5.4"
-BASELINE = HERE / "source-refresh-baseline-5.3.json"
+BASELINE = FIXTURES / "source-refresh.json"
 
 
 class ScriptedClient:
@@ -191,7 +196,7 @@ def verify_transition(work, samples, old_log, baseline, *, during_reply):
 
 
 def verify_recheck(output):
-    fixed = json.loads((HERE / "baseline.json").read_text())
+    fixed = json.loads((FIXTURES / "baseline.json").read_text())
     sample = fixed["samples"]
     recorded = load_runs(fixed)[sample["run"]][sample["edit_reply_record"]]
     original, = recorded["message"]["tool_calls"]
@@ -200,7 +205,7 @@ def verify_recheck(output):
     task = RepositoryTask(
         repository=cache / "source", commit=fixed["task"]["base"], editable=Path(fixed["task"]["editable"]),
         goal="迁移 GeoJSON 点模型并保持坐标行为", old_python=cache / "v1/bin/python", target_python=cache / "v2/bin/python",
-        target_version="2.0.2", command=("python", "-m", "unittest", "discover", "-s", str(HERE.parent / "geojson-pydantic"),
+        target_version="2.0.2", command=("python", "-m", "unittest", "discover", "-s", str(ROOT / "cases/geojson-pydantic"),
                                         "-p", "check_*.py", "-v"), dependencies=(), timeout=30,
     )
 

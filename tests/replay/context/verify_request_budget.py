@@ -8,13 +8,16 @@ import tempfile
 from hashlib import sha256
 from pathlib import Path
 
-from phase5_api import EDIT, MORE, CheckLogs, DirectMigration, InputBudgetExceeded, RequestBudget, numbered_rows
-from replay import HERE, ROOT, load_runs, sample_contents
+from frozen_agent import DirectMigration
+from replay import FIXTURES, ROOT, load_runs, sample_contents
 
 from corecoder.llm import LLM, LLMResponse, ToolCall
+from corecoder.migration.agent import EDIT, MORE
+from corecoder.migration.context import InputBudgetExceeded, RequestBudget, numbered_rows
+from corecoder.tools.read_check_log import CheckLogs
 from corecoder.tools.scoped_source import CheckoutSources
 
-REFERENCE = HERE / "request-baseline-5.2.json"
+REFERENCE = FIXTURES / "requests.json"
 FAULT = "geojson_pydantic/features.py"
 CATALOG = "geojson_pydantic/sample_catalog.py"
 PAGE_SIZE = 32
@@ -80,7 +83,7 @@ def collect(case, work, samples, baseline_output, **agent_options):
 
 
 def fixed_samples():
-    spec = json.loads((HERE / "baseline.json").read_text())
+    spec = json.loads((FIXTURES / "baseline.json").read_text())
     runs = load_runs(spec)
     old = next(e["report"]["output"] for e in runs[spec["samples"]["run"]].values() if e["event"] == "baseline")
     return sample_contents(spec, runs), old

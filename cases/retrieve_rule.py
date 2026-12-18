@@ -12,7 +12,7 @@ from verify import CASES, REGISTRY
 from corecoder.migration.docs import GUIDE_SHA256, GUIDE_URL, index_guide, search_sections
 
 CASE = "geojson-pydantic"
-TRACE = CASES / CASE / "generic-baseline" / "trace.jsonl"
+TRACE = CASES / "retrieval/import-error.jsonl"
 # Human annotation from the phase 4 plan. Consulted only after retrieval.
 EXPECTED_CHUNK = "pydantic/2.0.2/migration:L111"
 

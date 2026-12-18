@@ -17,9 +17,9 @@ from corecoder.tools.scoped_source import CheckoutSources, SourceEditTool, Sourc
 @pytest.fixture
 def exercise(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "cases"))
-    import trace_doc_repair
+    from tests.replay import repair
 
-    return trace_doc_repair
+    return repair
 
 
 def test_check_and_writes_in_one_model_reply_obey_the_single_repair_window(exercise, tmp_path):

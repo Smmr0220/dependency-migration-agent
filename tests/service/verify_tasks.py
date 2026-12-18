@@ -15,8 +15,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
-from cases.recovery.verify_recovery import REFERENCE, repo_args, save
-from cases.service.verify_registration import INPUT, ROOT, api_process
+from tests.recovery.verify_recovery import REFERENCE, repo_args, save
+from tests.service.verify_registration import INPUT, ROOT, api_process
 
 MODEL_URL = "http://127.0.0.1:8000/v1"
 
@@ -39,7 +39,7 @@ def http(url, body=None, *, key=None, raw=False):
 def worker(root, task_id, env, boundary=""):
     with (root / "workers.log").open("a") as log:
         process = subprocess.Popen(
-            [sys.executable, "-m", "cases.service.observed_worker", "migration-worker", "--once", "--state-dir", str(root / "registry")],
+            [sys.executable, "-m", "tests.service.observed_worker", "migration-worker", "--once", "--state-dir", str(root / "registry")],
             cwd=ROOT, env=os.environ | env | {"SERVICE_TEST_TASK": task_id, "RECOVERY_BOUNDARY": boundary},
             stdout=log, stderr=subprocess.STDOUT)
     try:

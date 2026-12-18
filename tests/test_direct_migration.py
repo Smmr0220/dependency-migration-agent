@@ -17,7 +17,7 @@ from corecoder.tools.scoped_source import CheckoutSources
 
 
 def test_recorded_tools_make_the_next_request_a_decision():
-    trace = Path(__file__).resolve().parents[1] / "cases/geojson-pydantic/migration-run/trace.jsonl"
+    trace = Path(__file__).parent / "fixtures/geojson/decision.jsonl"
     calls, stages = {}, {}
     evidence = None
     for line in trace.read_text().splitlines():

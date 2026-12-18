@@ -29,7 +29,7 @@ def test_geojson_checks_follow_unstaged_edits(config, tmp_path):
     reference = controls / "reference.patch"
     lost_sign = controls / "lost-sign.patch"
     if not all(p.exists() for p in (public.TARGET_PYTHON, cache / "source/.git", reference, lost_sign)):
-        pytest.skip("Prepare the GeoJSON cache and calibration patches as described in cases/README.md")
+        pytest.skip("Prepare the GeoJSON cache and calibration patches as described in cases/geojson-pydantic/README.md")
     checkout = tmp_path / "checkout"
     base = prepare_checkout(CASES / case_id, registry["cases"][case_id], checkout)
     tool = public.RunPublicChecks(checkout, case_id, registry)
@@ -110,11 +110,10 @@ def test_interrupted_checks_do_not_invent_a_test_count(config, tmp_path, monkeyp
     assert (result["status"], result["stage"], result["tests_run"]) == ("error", stage, None)
 
 
-def test_trace_needs_a_matched_call_and_a_faithful_answer(config):
-    public, _ = config
-    from trace_import import reported_public_failure
+def test_trace_needs_a_matched_call_and_a_faithful_answer():
+    from tests.replay.observations import reported_public_failure
 
-    messages = json.loads((CASES / public.PUBLIC_CASE / "public-check-trace.json").read_text(encoding="utf-8"))["messages"]
+    messages = json.loads((Path(__file__).parent / "fixtures/geojson/public-check.json").read_text(encoding="utf-8"))["messages"]
     assert reported_public_failure(messages)
     wrong_id = dict(messages[-2], tool_call_id="different-call")
     assert not reported_public_failure([*messages[:-2], wrong_id, messages[-1]])

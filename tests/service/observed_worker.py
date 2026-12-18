@@ -5,10 +5,10 @@ import signal
 import sys
 from pathlib import Path
 
-from cases.recovery.fault_worker import install_observer, observe_event, record
 from corecoder.cli import main
 from corecoder.migration.execution import MigrationWorker
 from corecoder.migration.service.registry import TaskRegistry
+from tests.recovery.fault_worker import install_observer, observe_event, record
 
 
 def observe():

@@ -81,6 +81,6 @@ def test_registered_long_fixture_reaches_the_next_model_request(tmp_path):
     if not all((cache / path).exists() for path in ("source", "v1/bin/python", "v2/bin/python")):
         pytest.skip("The 5.1 end-to-end fixture uses the prepared GeoJSON checkout and both Python environments")
     output = tmp_path / "run"
-    subprocess.run([sys.executable, root / "cases/context/verify_log_read.py", "--output", output], check=True)
+    subprocess.run([sys.executable, root / "tests/replay/context/verify_log_read.py", "--output", output], check=True)
     report = json.loads((output / "summary.json").read_text())
     assert report["rounds"] == 2 and report["model"] == "scripted-log-reader"

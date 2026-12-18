@@ -4,7 +4,6 @@ import json
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
-from pathlib import Path
 from stat import S_IMODE
 
 import pytest
@@ -90,9 +89,8 @@ def test_parallel_edits_cannot_both_consume_the_same_read(worktree):
     assert (checkout / "src/app.py").read_bytes().splitlines()[0] in (b"target = 2", b"target = 3")
 
 
-def test_recheck_requested_in_same_turn_as_edit_is_not_evidence(tmp_path, monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "cases"))
-    from edit_exercise import verify_edit_trace
+def test_recheck_requested_in_same_turn_as_edit_is_not_evidence(tmp_path):
+    from tests.replay.observations import verify_edit_trace
 
     source = "src/app.py"
     before = {"status": "failed", "stage": "import", "tests_run": 0, "detail": "ImportError: cannot import name 'GenericModel'"}

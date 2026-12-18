@@ -25,9 +25,7 @@ def test_version():
 
 
 def test_readme_line_counts_are_current():
-    # The LoC numbers are the brand of this repo. If the engine or the
-    # package grows, the README has to move with it, and this test is the
-    # alarm: update the badge and the prose in README.md and README_CN.md.
+    # Keep the upstream source inventory consistent with the package.
     root = Path(__file__).resolve().parent.parent
     engine_files = [
         root / "corecoder" / name
@@ -77,8 +75,8 @@ def test_doc_python_line_references_are_current():
                 return actual[candidate]
         return None
 
-    docs = [root / "README.md", root / "README_CN.md"] + sorted(
-        (root / "article").glob("*.md")
+    docs = [root / "README.md", root / "docs/usage.md"] + sorted(
+        (root / "docs/upstream").glob("*.md")
     )
     stale = []
     for doc in docs:

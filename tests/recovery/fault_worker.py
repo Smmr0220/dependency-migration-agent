@@ -12,7 +12,7 @@ from corecoder.migration import runner as migrate_repo
 from corecoder.migration.execution import MigrationWorker
 
 HERE = Path(__file__).resolve().parent
-REFERENCE = HERE.parent / "context/phase5-acceptance/migration-01"
+REFERENCE = HERE.parent / "fixtures/geojson/recovery"
 
 
 def record(**fields):

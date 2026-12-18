@@ -152,7 +152,7 @@ def test_late_change_gets_a_reread_turn_at_the_idle_limit(agent, tmp_path):
 
 
 def test_recorded_geojson_revisions_through_real_request_and_edit_tools(tmp_path):
-    script = Path(__file__).resolve().parents[1] / "cases/context/verify_source_refresh.py"
+    script = Path(__file__).resolve().parents[1] / "tests/replay/context/verify_source_refresh.py"
     output = tmp_path / "run"
     subprocess.run([sys.executable, str(script), "--output", str(output)], check=True)
     result = json.loads((output / "results.json").read_text())

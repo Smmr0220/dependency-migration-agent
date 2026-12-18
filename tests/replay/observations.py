@@ -1,17 +1,62 @@
-"""One observed edit on the GeoJSON development checkout."""
+"""Validate the order and content of search, reading, editing and check results in recorded turns."""
 
 import json
 from pathlib import Path
 
 from corecoder.tools.scoped_source import version_digest
 
-EDIT_QUESTION = (
-    "请尝试修复当前 GeoJSON 工作副本在迁移到原生 Pydantic V2 时遇到的第一处错误。"
-    "先单独运行公开检查。从实际回溯定位并读取相关业务源码，再用一次局部的精确替换尝试修复。"
-    "编辑时复制 read_file 返回的完整版本。各步依赖上一步的工具结果，请分轮调用。"
-    "成功写入一次后，立即在同一副本运行同一组公开检查，不再修改。"
-    "最后只用一个 JSON 对象回答，status、stage、tests_run 原样取自复测报告，observation 用中文简述修改和前后的实际故障。"
-)
+SOURCE = Path("geojson_pydantic/features.py")
+IMPORT_LINE = "from pydantic.generics import GenericModel"
+PREVIOUS_LINE = "from pydantic import BaseModel, Field, StrictInt, StrictStr, validator"
+
+
+def searched_then_read(messages: list[dict], checkout: Path) -> bool:
+    """Check that the matching search result was available when the read was requested."""
+    target = checkout / SOURCE
+    expected_lines = {f"5\t{PREVIOUS_LINE}", f"6\t{IMPORT_LINE}"}
+    calls = {}
+    found = False
+    for msg in messages:
+        if msg["role"] == "assistant":
+            for call in msg.get("tool_calls", []):
+                calls[call["id"]] = (call["function"], found)
+        elif msg["role"] == "tool":
+            function, known_at_request = calls[msg["tool_call_id"]]
+            lines = msg["content"].splitlines()
+            if function["name"] == "grep" and any(line.startswith(f"{target}:") for line in lines):
+                found = True
+            elif function["name"] == "read_file" and known_at_request and expected_lines.issubset(lines):
+                args = json.loads(function["arguments"])
+                if checkout / args["file_path"] == target:
+                    return True
+    return False
+
+
+def reported_public_failure(messages: list[dict]) -> bool:
+    """Require a matching tool call, an observed import failure and a faithful final answer."""
+    if len(messages) < 3:
+        return False
+    result, final = messages[-2:]
+    if result["role"] != "tool" or final["role"] != "assistant" or not final.get("content"):
+        return False
+    called = any(
+        call["id"] == result["tool_call_id"] and call["function"] == {"name": "run_public_checks", "arguments": "{}"}
+        for msg in messages[:-2]
+        if msg["role"] == "assistant"
+        for call in msg.get("tool_calls", [])
+    )
+    try:
+        report = json.loads(result["content"])
+        reply = json.loads(final["content"].strip().removeprefix("```json").removeprefix("```").removesuffix("```"))
+    except (TypeError, ValueError):
+        return False
+    expected = {"status": "failed", "stage": "import", "tests_run": 0}
+    if not called or not isinstance(report, dict) or any(report.get(k) != v for k, v in expected.items()):
+        return False
+    detail = report.get("detail", "").splitlines()
+    if not detail or not detail[-1].startswith("ImportError: cannot import name 'GenericModel'"):
+        return False
+    return reply == {**expected, "exception": detail[-1]}
 
 
 def verify_edit_trace(messages: list[dict], checkout: Path, changed_files: list[str]) -> None:
