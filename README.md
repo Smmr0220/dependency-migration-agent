@@ -1,79 +1,136 @@
-# Dependency Migration Agent
+<h1 align="center">Dependency Migration Agent</h1>
 
-DepAgent 是一个用测试驱动 Python 依赖升级的 Coding Agent。你提供 Git 提交、新旧依赖环境、测试命令和可修改的源码范围。它在独立副本中复现错误、查阅对应版本的迁移文档、修改源码并复测，最后交付 Git 补丁和检查报告。
+<p align="center">
+  <a href="#评测结果"><img src="https://img.shields.io/badge/Evaluation-100_repos-b31b1b" alt="Evaluation: 100 repos"></a>
+  <a href="https://github.com/Smmr0220/dependency-migration-agent/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Smmr0220/dependency-migration-agent/ci.yml?branch=main&amp;label=CI" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Smmr0220/dependency-migration-agent?label=License&amp;color=green" alt="License: MIT"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&amp;logoColor=white" alt="Python: 3.10+"></a>
+</p>
 
-例如，升级 Pydantic 后，旧代码可能连导入都无法完成。DepAgent 会先处理阻塞导入的错误，再根据复测结果继续修复。任务中断后，可以从已记录的进度恢复。
+<p align="center">
+  <strong>面向 Python 依赖迁移的 Coding Agent</strong><br>
+  DepAgent 根据测试报错定位不兼容的 API 用法，在独立的 Git 副本中修改源码并复测，交付补丁和检查报告。
+</p>
 
-[运行示例](cases/README.md) · [换用自己的仓库](docs/usage.md) · [评测结果与失败案例](cases/phase8/verified100/RESULTS.md)
+<p align="center">
+  <a href="#核心能力">核心能力</a> ·
+  <a href="#系统架构">系统架构</a> ·
+  <a href="#评测结果">评测结果</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="docs/usage.md">使用指南</a>
+</p>
 
-## 运行一次迁移
+在 [100 个开源仓库的本地对照评测](#评测结果)中，DepAgent 与通用 Agent 使用相同的模型和预算。首次通过率从 **70% 提高到 77%**，模型请求总数减少 **74.2%**。
 
-建议使用 Linux、Git、独立的 Python 3.11+ 环境和带 FTS5 的 SQLite。在仓库根目录安装，终端命令和 Python 模块名均为 `depagent`。
+## 核心能力
+
+升级依赖时，一处导入错误就可能让整套测试无法运行。修好它，下一处不兼容才会暴露。随着日志不断累积，关键源码可能被挤出上下文，先前读到的行号也可能失效。为了减少反复翻查和误改，DepAgent 围绕当前错误组织信息，按调查进度开放工具。
+
+- **测试驱动的决策循环**　模型先读取相关源码并查询目标版本资料，再选择提交修改，或说明缺少什么依据并请求补查。每次修改自动触发复测，新的报错会进入下一轮。
+- **版本感知检索（RAG）**　同一任务可指定多个依赖。DepAgent 按包名和目标版本选择本地迁移指南，用 SQLite FTS5 检索、按 BM25 排序。指南未覆盖具体 API 时，还能查询目标环境中已安装包的 `.pyi` 接口声明。
+- **上下文管理**　在 token 预算内优先保留报错位置、相关源码和文档片段，长日志可按行补读。文件变化后，旧片段和相关搜索结果失效，模型需重新读取。
+- **受限编辑**　只允许修改授权范围内、由 Git 跟踪的已有 Python 文件。写入前核对文件版本，拒绝修改本轮请求中未展示的代码行。
+- **中断恢复**　SQLite 记录任务进度、检查结果和写入前后的文件指纹。恢复时，已写入的改动不会重复执行。若文件与写入前后的记录都不匹配，系统暂停写入并保留现场，等待人工核对。
+- **异步任务服务**　FastAPI 接收任务，后台 Worker 领取并执行。相同请求使用同一幂等键重试时返回原任务，客户端可查询状态、请求恢复或下载补丁和报告。
+
+## 系统架构
+
+模型决定查什么、怎么改。执行器（Agent Harness）控制工具权限与请求预算，在干净副本中应用候选补丁，并用指定的测试命令判断修复是否有效。
+
+```mermaid
+flowchart TD
+    T["迁移任务 · CLI 或 HTTP 服务"] --> B["检出指定提交，运行旧环境测试"]
+    B -->|基线通过| V{"目标环境测试"}
+    V -->|通过| P["Git 补丁与检查报告"]
+    V -->|失败| A["迁移 Agent<br/>分析报错，选择工具"]
+    A <-->|按需补充| C["上下文管理<br/>源码 · 日志 · 版本资料"]
+    A -->|提交修改| E["受限编辑<br/>校验范围、版本与可见行"]
+    E -->|在干净副本中应用补丁| V
+    A -.-> S[("SQLite<br/>任务进度与写入日志")]
+    E -.-> S
+    classDef agent fill:#10263d,stroke:#60e6bc,color:#ffffff
+    class A agent
+```
+
+如果原代码在旧环境中就无法通过测试，任务会在调用模型前停止。修复过程中，若补丁重复、请求预算耗尽，或连续三轮既没有新证据也没有完成编辑，执行器会停止并记录原因。
+
+## 评测结果
+
+在 [TimeMachine-bench Verified](https://github.com/tohoku-nlp/timemachine-bench) 的 100 个仓库上，通用 Agent 自行安排检索、编辑和测试，DepAgent 按测试反馈推进修复。两组使用同一 Qwen 模型和相同的编辑权限。每题各尝试一次，上限均为 60 次模型请求、10 次目标环境检查和 30 分钟。
+
+| 指标 | 通用 Agent | DepAgent | 变化 |
+| --- | ---: | ---: | ---: |
+| 首次通过率（pass@1） | 70% | **77%** | **+7 个百分点** |
+| 模型请求总数 | 2,894 | **748** | **↓ 74.2%** |
+| 单仓库请求数中位数 | 28.5 | 6 | ↓ 78.9% |
+| 作答耗时中位数 | 19.46 分钟 | 5.08 分钟 | ↓ 73.9% |
+| 改动位置精度（prec@1） | 54.39% | 72.25% | +17.85 个百分点 |
+
+**只比较两组都通过的 62 个仓库**，DepAgent 在每个仓库上发出的模型请求都更少。这 62 个仓库的请求总数从 1,914 次降至 331 次（减少 **82.7%**），单仓库中位数从 29.5 次降至 4 次。
+
+以上成绩来自[评测时冻结的版本](cases/phase8/verified100/README.md#评测版本)。按本项目的自定义协议，补丁必须包含授权范围内的源码修改，并在两个干净副本中分别通过完整目标测试。净增的 7 题均来自 Easy 组，Medium 和 Hard 组的通过数持平。
+
+耗时中位数分别基于 98 和 99 次有计时记录的尝试。改动位置精度沿用基准作者的定义，衡量修改位置与参考补丁的重合程度。表中变化均按未舍入数据计算。
+
+[完整结果与失败分析](cases/phase8/verified100/RESULTS.md) · [逐题记录](cases/phase8/verified100/evidence/audit-first.json) · [复现评测](cases/phase8/verified100/README.md)
+
+## 快速开始
+
+需要 Git、Python 3.10 及以上版本，以及支持 FTS5 的 SQLite。以下命令在 Linux 上使用 Conda 创建独立环境。
 
 ```bash
-python -m pip install -e '.[service,dev]'
-depagent --version
+git clone https://github.com/Smmr0220/dependency-migration-agent.git
+cd dependency-migration-agent
+conda create -n depagent python=3.11 pip -y
+conda activate depagent
+python -m pip install -e .
+```
+
+### 不调用模型
+
+安装后可直接用随仓库提供的错误记录检索迁移指南，查看匹配的文档段落和出处。无需 API Key，也无需准备外部仓库。
+
+```bash
 python cases/retrieve_rule.py
 ```
 
-最后一条命令根据已保存的导入错误检索 Pydantic 2.0.2 官方指南。此时无需连接模型。
-
-按[示例准备说明](cases/geojson-pydantic/README.md)下载 GeoJSON 的固定提交并安装两套依赖。先用已保存的补丁做一次不调用模型的验证。
+要验证已有补丁，先按[环境准备说明](cases/geojson-pydantic/README.md#在新工作区首次准备)下载指定的 Git 提交并安装新旧两套依赖。然后在项目根目录运行以下命令。旧环境检查原代码，目标环境检查打上补丁的副本。
 
 ```bash
 depagent check-repo --task cases/service/geojson-submit.json --patch cases/geojson-pydantic/example.patch
 ```
 
-要让模型从原始代码重新修复，请配置支持工具调用的 OpenAI 兼容服务。下面使用本地实验的模型别名。请按实际服务调整地址、模型名和窗口。
+### 使用模型自主迁移
+
+准备好[仓库和新旧依赖环境](cases/geojson-pydantic/README.md#在新工作区首次准备)后，选择支持流式输出和工具调用（Tool Calling）的 OpenAI Chat Completions 兼容服务，替换以下占位符。迁移从任务指定的原始提交开始，无需先验证已有补丁。请为新任务指定尚不存在的输出目录。
 
 ```bash
-export OPENAI_BASE_URL=http://127.0.0.1:8000/v1
-export DEPAGENT_MODEL=qwen38-flash-next
-export DEPAGENT_MAX_CONTEXT=16384 DEPAGENT_MAX_TOKENS=3072
-depagent migrate-repo --task cases/service/geojson-submit.json --output .tmp/geojson-run
+export OPENAI_API_KEY="<YOUR_API_KEY>"
+export OPENAI_BASE_URL="<YOUR_API_BASE_URL>"
+export DEPAGENT_MODEL="<MODEL_NAME>"
+
+depagent migrate-repo --task cases/service/geojson-submit.json --output .tmp/migration-run
 ```
 
-成功时终端显示 `checks_passed`。打开 `.tmp/geojson-run/summary.json` 查看检查结果，审阅同目录的 `candidate.patch`。执行进程意外退出后，运行 `depagent resume-migration .tmp/geojson-run`。重新开始一次实验应指定新的输出目录。
+终端显示 `checks_passed` 表示指定测试通过。打开 `.tmp/migration-run/summary.json` 查看结果，审阅同目录下的 `candidate.patch`。进程意外退出后，使用 `depagent resume-migration .tmp/migration-run` 继续。
 
-另一个[完整案例](cases/cross-dependency/README.md)演示了 Jinja 升级 MarkupSafe。要接入自己的项目或使用 HTTP 服务，参见[使用指南](docs/usage.md)。任务需要预先准备好依赖环境和可信的验收命令。测试能覆盖的行为取决于用例。仓库代码和检查命令会在本机执行，请在隔离环境中处理不受信任的项目。任务 API 适合受信任的本地用户。
+接入自己的仓库时，复制[任务单](cases/service/geojson-submit.json)，填入仓库路径、Git 提交、新旧环境的 Python 解释器、依赖版本、可编辑范围和测试命令。将 `--task` 指向新文件即可。测试命令会在本机执行，相关源码和日志会发送给模型服务，请使用可信的仓库与服务。
 
-## 以 GeoJSON 为例
+[自定义迁移任务](docs/usage.md#准备一次任务) · [启动 HTTP 服务](docs/usage.md#本地任务服务) · [测试与中断恢复验证](tests/README.md)
 
-GeoJSON 项目升级 Pydantic 后，在导入 `GenericModel` 时就失败了。解决这处导入问题，下一次运行又遇到 `ErrorWrapper` 被移除。只检查坐标导出还会漏掉无效几何类型的错误处理。调用方期望捕获校验错误，修复不完整时却可能收到类型错误。
+## Citation
 
-[示例任务](cases/service/geojson-submit.json)要求保留经纬度顺序、西经负号，以及类型缺失和类型未知时的校验行为。程序在原始提交的独立副本应用补丁并执行检查。模型负责提出修改，测试结果决定能否交付。可以直接查看[这次修复的三个文件](cases/geojson-pydantic/example.patch)。
-
-## 代码从哪里读起
-
-从 `depagent migrate-repo` 开始，按以下顺序追踪一次迁移。
-
-| 步骤 | 文件与职责 |
-| --- | --- |
-| 1. 读任务单 | [迁移命令](depagent/migration/cli.py)解析参数，[任务字段](depagent/migration/submission.py)描述仓库、依赖和检查命令。 |
-| 2. 启动任务 | [执行入口](depagent/migration/runner.py)区分新建与恢复，[执行流程](depagent/migration/execution.py)衔接检查、模型和文件修改。 |
-| 3. 决定下一步 | [迁移 Agent](depagent/migration/agent.py)选择可用工具，[上下文管理](depagent/migration/context.py)整理模型本轮能看到的证据。 |
-| 4. 调用工具 | [工具目录](depagent/tools/)提供源码读取、搜索、[资料检索](depagent/tools/search_migration_docs.py)、[日志补读](depagent/tools/read_check_log.py)、[源码编辑](depagent/tools/apply_source_edits.py)等工具。 |
-| 5. 确认结果 | [检查过程](depagent/migration/checks.py)记录复测状态，[写入日志](depagent/migration/journal.py)帮助判断中断时哪些修改已落盘。 |
-
-使用服务时，[FastAPI 接口和后台进程](depagent/migration/service/)接收并执行同一种任务。开发者可参考[测试与故障回放](tests/README.md)和[工具使用示例](examples/)。
-
-## 复算 100 个仓库的评测成绩
-
-克隆后进入仓库根目录。下面的命令用 Python 标准库核对两份逐题记录，计算首次通过率、请求量和分难度结果。无需模型、GPU 或第三方 Python 包。
-
-```bash
-python cases/phase8/verified100/summarize.py
+```bibtex
+@misc{smmr0220_dependency_migration_agent_2026,
+  author = {{Smmr0220}},
+  title  = {Dependency Migration Agent},
+  year   = {2026},
+  url    = {https://github.com/Smmr0220/dependency-migration-agent}
+}
 ```
 
-| TimeMachine-bench Verified 上的本地对照 | 通用 Agent 基线 | 迁移 Agent |
-| --- | ---: | ---: |
-| 首次通过目标测试 | 70 / 100 | **77 / 100** |
-| 模型请求总数 | 2,894 | **748** |
-| 每仓库请求数中位数 | 28.5 | 6 |
-| 作答耗时中位数 | 19.5 分钟（98 条） | 5.1 分钟（99 条） |
+## Acknowledgements
 
-这组历史成绩来自[评测时冻结的版本](cases/phase8/verified100/README.md#评测版本)。100 个不同仓库，两组各尝试一次，使用同一台本地 Qwen 服务、权限和预算。每份补丁须包含授权源码改动，且在两个干净副本中分别通过完整目标测试。首次结果保留中断和超时。净增的 7 题都来自 Easy 组，Medium 和 Hard 两组的通过数持平。项目使用自定义评测协议，分数仅用于此处的组间对照。[逐题记录与评测边界](cases/phase8/verified100/RESULTS.md) · [从头复现实验](cases/phase8/verified100/README.md)
+本项目基于 Yufeng He 的 [CoreCoder v0.13.1](https://github.com/he-yufeng/CoreCoder/tree/f5d7fb3b4076c66d723115594dce483e1d0c4598) 二次开发，复用其通用 Agent 循环、模型客户端和工具接口。DepAgent 在此基础上实现了迁移决策、版本检索、受限编辑、中断恢复和任务服务。感谢 [TimeMachine-bench](https://github.com/tohoku-nlp/timemachine-bench) 团队公开迁移任务与评测工具。
 
-## 致谢
-
-本项目基于 Yufeng He 的 [CoreCoder v0.13.1](https://github.com/he-yufeng/CoreCoder/tree/f5d7fb3b4076c66d723115594dce483e1d0c4598) 二次开发，感谢原作者开源通用 Agent 的实现。[MIT 许可证](LICENSE) · [来源与修改说明](NOTICE.md)
+[MIT License](LICENSE) · [来源与修改说明](NOTICE.md)
